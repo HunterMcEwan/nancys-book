@@ -137,6 +137,12 @@ PORTRAITS = [
     # Marine medic (Navy Cross). Portrait from the 1974 Times-News
     # interview clipping on book-001/p584.
     (1, 584, "frank_lockwood_fs_sr", 680,  590, 200, 246),
+
+    # Amy's three siblings who survived to adulthood — the lower-row
+    # studio portraits on the family page book-001/p339.
+    (1, 339, "theodore_barker_fs",   500,  808, 280, 344),
+    (1, 339, "mary_annie_fs",        875,  738, 280, 344),
+    (1, 339, "sgfs_jr",             1360,  798, 280, 344),
 ]
 
 
