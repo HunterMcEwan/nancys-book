@@ -322,7 +322,15 @@ const people = [
     photo: "/books/book-001/images/portrait/272-gaillie_fs.jpg",
     photoLink: "/books/book-001/272/",
     parents: ["christopher_3rd", "susan_milliken_barker"],
+    spouse: "susan_lockwood",
     x: 2640, y: ROW.gen_0, tilt: 2,
+  },
+  {
+    id: "susan_lockwood",
+    name: "Susan Lockwood",
+    dates: "",
+    spouse: "gaillie_fs",
+    x: 2820, y: ROW.gen_0, tilt: -1.5,
   },
 
   // ─── gen_1 sub-row: Amy's first cousins on the FitzSimons side ──
@@ -425,12 +433,9 @@ const people = [
     parents: ["w_huger_fs", "annie_cain"],
     x: 2530, y: ROW.gen_1_cousins, tilt: -1,
   },
-  // Frank Lockwood FitzSimons Sr. — first cousin to Amy on the FS side
-  // (a grandchild of Dr. Christopher 3rd + Susan Milliken Barker per his
-  // own self-description in the 1974 Times-News interview). Which of
-  // the doctor's seven children was his parent is not yet pinned down,
-  // so the card has no descent line; once we identify the parent the
-  // `parents` field can be filled in.
+  // Frank Lockwood FitzSimons Sr. — first cousin to Amy on the FS side,
+  // son of Gaillard Stoney "Gaillie" FitzSimons and Susan Lockwood.
+  // His middle name carries his mother's surname.
   {
     id: "frank_lockwood_fs_sr",
     name: "Frank Lockwood FitzSimons Sr.",
@@ -438,6 +443,7 @@ const people = [
     note: "Hendersonville NC historian; Navy Cross, WWI",
     photo: "/books/book-001/images/portrait/584-frank_lockwood_fs_sr.jpg",
     photoLink: "/books/book-001/584/",
+    parents: ["gaillie_fs", "susan_lockwood"],
     x: 2680, y: ROW.gen_1_cousins, tilt: 1.5,
   },
 
