@@ -415,7 +415,7 @@ const people = [
     name: "Samuel Gaillard FitzSimons",
     nickname: "the WWI aviator",
     dates: "c. 1894–1932",
-    note: "founded the Lost Battalion; d. by suicide near Flat Rock",
+    note: "founded the Lost Battalion",
     photo: "/books/book-001/images/portrait/470-sam_aviator_fs.jpg",
     photoLink: "/books/book-001/470/",
     parents: ["w_huger_fs", "annie_cain"],
@@ -463,7 +463,7 @@ const people = [
     photo: "/books/book-002/images/portrait/057-jpw_sr.jpg",
     photoLink: "/books/book-002/057/",
     spouse: "amy",
-    x: 640, y: ROW.gen_1, tilt: -2,
+    x: 340, y: ROW.gen_1, tilt: -2,
   },
   {
     id: "amy",
@@ -475,7 +475,7 @@ const people = [
     photoLink: "/books/book-002/047/",
     parents: ["sgfs_sr", "minnie"],
     spouse: "jpw_sr",
-    x: 820, y: ROW.gen_1, tilt: 1.5,
+    x: 520, y: ROW.gen_1, tilt: 1.5,
   },
   // Dunkin Perry FitzSimons — Amy's brother who died on her 7th
   // birthday. Rendered as a small commemoration card.
@@ -485,7 +485,7 @@ const people = [
     dates: "1893–1895",
     note: "d. of diphtheria on Amy's 7th birthday",
     parents: ["sgfs_sr", "minnie"],
-    x: 1070, y: ROW.gen_1, tilt: -1,
+    x: 770, y: ROW.gen_1, tilt: -1,
   },
   // Amy's three surviving FS siblings and their spouses
   {
@@ -496,14 +496,14 @@ const people = [
     photoLink: "/books/book-001/339/",
     parents: ["sgfs_sr", "minnie"],
     spouse: "clara_mueller",
-    x: 1320, y: ROW.gen_1, tilt: 1,
+    x: 1020, y: ROW.gen_1, tilt: 1,
   },
   {
     id: "clara_mueller",
     name: "Clara Hamilton Mueller",
     dates: "",
     spouse: "theodore_barker_fs",
-    x: 1500, y: ROW.gen_1, tilt: -2,
+    x: 1200, y: ROW.gen_1, tilt: -2,
   },
   {
     id: "mary_annie_fs",
@@ -515,7 +515,7 @@ const people = [
     photoLink: "/books/book-001/339/",
     parents: ["sgfs_sr", "minnie"],
     spouse: "donald_mckay_allston",
-    x: 1750, y: ROW.gen_1, tilt: -1,
+    x: 1450, y: ROW.gen_1, tilt: -1,
   },
   {
     id: "donald_mckay_allston",
@@ -523,7 +523,7 @@ const people = [
     dates: "",
     note: "of John's Island, SC",
     spouse: "mary_annie_fs",
-    x: 1930, y: ROW.gen_1, tilt: 2,
+    x: 1630, y: ROW.gen_1, tilt: 2,
   },
   {
     id: "sgfs_jr",
@@ -534,7 +534,7 @@ const people = [
     photoLink: "/books/book-001/339/",
     parents: ["sgfs_sr", "minnie"],
     spouse: "mary_hadlock",
-    x: 2180, y: ROW.gen_1, tilt: 1.5,
+    x: 1880, y: ROW.gen_1, tilt: 1.5,
   },
   {
     id: "mary_hadlock",
@@ -542,7 +542,7 @@ const people = [
     dates: "",
     note: "m. 24 Jan 1931 at Petersburg, VA",
     spouse: "sgfs_jr",
-    x: 2360, y: ROW.gen_1, tilt: -1,
+    x: 2060, y: ROW.gen_1, tilt: -1,
   },
 
   // ─── Generation 2: Walker children + spouses ─────────────────────

@@ -40,7 +40,7 @@ PORTRAITS = [
     (2, 169, "bo",               260, 171, 600, 738),
     # Oswald Beverley McEwan — WWII Army officer portrait (b002/p181);
     # tight on cap-brim + face, kept inside photo bounds.
-    (2, 181, "oswald",           390, 310, 480, 590),
+    (2, 181, "oswald",           370, 310, 480, 590),
     # Mary Ann Walker — vignette studio portrait c. 1920 ("about 2") (b002/p087)
     (2,  87, "mary_ann",         760, 1180, 520, 540),
     # Samuel Gaillard FitzSimons Sr. — oval bust portrait (b001/p312, upper-center)
@@ -65,7 +65,7 @@ PORTRAITS = [
     # tree card just wants Frances herself.
     (1, 311, "frances_motte_huger", 1320, 50, 320, 380),
     # Seaman Sinkler FitzSimons — bearded cabinet card, b001/p441 (upper-left)
-    (1, 441, "seaman",                70,  65, 300, 369),
+    (1, 441, "seaman",               175,  61, 300, 369),
     # Henrietta Gaillard FitzSimons (with young son) — b001/p441
     # (upper-right). Henrietta is the woman standing at the BACK of the
     # cabinet card; her son leans in front of her. Crop centered on her
@@ -78,7 +78,7 @@ PORTRAITS = [
     # James Pickens "Bo" Walker Jr. — Savannah High School portrait, b001/p393 (top-centre)
     (1, 393, "bo_school",            650, 176, 460, 568),
     # Emma Dee "Dee" Walker — Savannah High School portrait, b001/p393 (top-left)
-    (1, 393, "dee_school",           150, 110, 460, 568),
+    (1, 393, "dee_school",            30, 110, 460, 568),
     # Mary Ann Walker — Savannah High School portrait, b001/p393 (top-right)
     (1, 393, "mary_ann_school",     1240, 106, 460, 568),
 
@@ -141,7 +141,7 @@ PORTRAITS = [
     # Amy's three siblings who survived to adulthood — the lower-row
     # studio portraits on the family page book-001/p339.
     (1, 339, "theodore_barker_fs",   500,  808, 280, 344),
-    (1, 339, "mary_annie_fs",        875,  738, 280, 344),
+    (1, 339, "mary_annie_fs",        890,  730, 300, 369),
     (1, 339, "sgfs_jr",             1360,  798, 280, 344),
 ]
 
