@@ -60,36 +60,52 @@ permalink: /family-tree/
 
   {% for p in familyTree.people %}
     <g class="ft-person" transform="translate({{ p.x }}, {{ p.y }}) rotate({{ p.tilt or 0 }})">
-      {% set hasPhoto = p.photo %}
-      {% set linkTarget = p.photoLink %}
-
-      {% if linkTarget %}<a href="{{ linkTarget }}" aria-label="Source page for {{ p.name }}">{% endif %}
-        <g filter="url(#ft-card-shadow)">
-          <rect class="ft-card-backing" x="-84" y="-100" width="168" height="200"/>
-          {% if hasPhoto %}
+      {% if p.hasPhoto %}
+        {# Full pasted-photo card, with the caption set below it. #}
+        <a href="{{ p.photoLink }}" aria-label="Source page for {{ p.name }}">
+          <g filter="url(#ft-card-shadow)">
+            <rect class="ft-card-backing" x="-84" y="-100" width="168" height="200"/>
             <image x="-70" y="-86" width="140" height="172"
                    href="{{ p.photo }}"
                    preserveAspectRatio="xMidYMid slice"/>
             <rect class="ft-photo-border" x="-70" y="-86" width="140" height="172"/>
-          {% else %}
-            <rect class="ft-blank-card" x="-70" y="-86" width="140" height="172"/>
-            <text class="ft-blank-mark" x="0" y="0" text-anchor="middle">⁂</text>
-          {% endif %}
+          </g>
+        </a>
+        <text class="ft-name" x="0" y="120" text-anchor="middle">{{ p.name }}</text>
+        {% set captionY = 138 %}
+        {% if p.nickname %}
+          <text class="ft-nickname" x="0" y="{{ captionY }}" text-anchor="middle">&ldquo;{{ p.nickname }}&rdquo;</text>
+          {% set captionY = captionY + 16 %}
+        {% endif %}
+        {% if p.dates %}
+          <text class="ft-dates" x="0" y="{{ captionY }}" text-anchor="middle">{{ p.dates }}</text>
+          {% set captionY = captionY + 16 %}
+        {% endif %}
+        {% if p.note %}
+          <text class="ft-note" x="0" y="{{ captionY }}" text-anchor="middle">{{ p.note }}</text>
+        {% endif %}
+      {% else %}
+        {# Compact name-plate for people with no photograph: name,
+           nickname, and dates set inside the plaque; note below it. #}
+        {% set lineCount = 1 %}
+        {% if p.nickname %}{% set lineCount = lineCount + 1 %}{% endif %}
+        {% if p.dates %}{% set lineCount = lineCount + 1 %}{% endif %}
+        <g filter="url(#ft-card-shadow)">
+          <rect class="ft-nameplate" x="-84" y="-36" width="168" height="72" rx="7"/>
         </g>
-      {% if linkTarget %}</a>{% endif %}
-
-      <text class="ft-name" x="0" y="120" text-anchor="middle">{{ p.name }}</text>
-      {% set captionY = 138 %}
-      {% if p.nickname %}
-        <text class="ft-nickname" x="0" y="{{ captionY }}" text-anchor="middle">&ldquo;{{ p.nickname }}&rdquo;</text>
-        {% set captionY = captionY + 16 %}
-      {% endif %}
-      {% if p.dates %}
-        <text class="ft-dates" x="0" y="{{ captionY }}" text-anchor="middle">{{ p.dates }}</text>
-        {% set captionY = captionY + 16 %}
-      {% endif %}
-      {% if p.note %}
-        <text class="ft-note" x="0" y="{{ captionY }}" text-anchor="middle">{{ p.note }}</text>
+        {% set plateY = 4 - (lineCount - 1) * 8 %}
+        <text class="ft-name" x="0" y="{{ plateY }}" text-anchor="middle">{{ p.name }}</text>
+        {% if p.nickname %}
+          {% set plateY = plateY + 16 %}
+          <text class="ft-nickname" x="0" y="{{ plateY }}" text-anchor="middle">&ldquo;{{ p.nickname }}&rdquo;</text>
+        {% endif %}
+        {% if p.dates %}
+          {% set plateY = plateY + 16 %}
+          <text class="ft-dates" x="0" y="{{ plateY }}" text-anchor="middle">{{ p.dates }}</text>
+        {% endif %}
+        {% if p.note %}
+          <text class="ft-note" x="0" y="50" text-anchor="middle">{{ p.note }}</text>
+        {% endif %}
       {% endif %}
     </g>
   {% endfor %}

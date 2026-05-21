@@ -885,17 +885,11 @@ li { margin-bottom: var(--space-1); }
   stroke: rgba(31, 26, 20, 0.18);
   stroke-width: 1;
 }
-.ft-blank-card {
-  fill: #f1e8d2;
-  stroke: #d8cba8;
+/* Compact plaque for people without a photograph. */
+.ft-nameplate {
+  fill: #f4ecd8;
+  stroke: #cdbd97;
   stroke-width: 1;
-  stroke-dasharray: 4 3;
-}
-.ft-blank-mark {
-  font-family: var(--font-serif);
-  font-size: 32px;
-  fill: #b5a47a;
-  dominant-baseline: middle;
 }
 
 /* Caption text inside cards. */

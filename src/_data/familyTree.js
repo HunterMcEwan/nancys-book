@@ -7,16 +7,20 @@
 // from the parents' midpoint down to the child's portrait top.
 
 const VIEW_W = 3000;
-const VIEW_H = 2400;
+const VIEW_H = 2260;
 
+// Row centre-lines. The upper generations are pulled closer together
+// than the lower ones: most of their people have no photograph and so
+// render as compact name-plates rather than full photo cards, which
+// leaves far less vertical room to reserve.
 const ROW = {
   gen_minus_3:    200,   // Christopher the emigrant + Catherine Pritchard
-  gen_minus_2:    560,   // Christopher 2nd + siblings
-  gen_minus_1:    920,   // Dr. Christopher 3rd + siblings
-  gen_0:         1280,   // Amy's grandparents (Walker side + SGFS Sr. & Minnie + siblings)
-  gen_1_cousins: 1530,   // Amy's first cousins on the FitzSimons side (sub-row)
-  gen_1:         1800,   // Amy + Jamie + Amy's surviving siblings + spouses
-  gen_2:         2160,   // Walker children + spouses
+  gen_minus_2:    490,   // Christopher 2nd + siblings
+  gen_minus_1:    760,   // Dr. Christopher 3rd + siblings
+  gen_0:         1130,   // Amy's grandparents (SGFS Sr. & Minnie + siblings)
+  gen_1_cousins: 1380,   // Amy's first cousins on the FitzSimons side (sub-row)
+  gen_1:         1650,   // Amy + Jamie + Amy's surviving siblings + spouses
+  gen_2:         2010,   // Walker children + spouses
 };
 
 const people = [
@@ -483,7 +487,6 @@ const people = [
     note: "d. of diphtheria on Amy's 7th birthday",
     parents: ["sgfs_sr", "minnie"],
     x: 1060, y: ROW.gen_1, tilt: -1,
-    small: true,
   },
   // Amy's three surviving FS siblings and their spouses
   {
@@ -618,36 +621,55 @@ const people = [
   },
 ];
 
+// ─── Card geometry ─────────────────────────────────────────────────
+// People with a photograph render as the full pasted-photo card; people
+// without one render as a compact name-plate. Half-heights here must
+// stay in step with the rects drawn in family-tree.njk (photo card
+// 168×200, name-plate 168×72).
+const PHOTO_HALF_H = 100;
+const PLATE_HALF_H = 36;
+
+for (const p of people) {
+  p.hasPhoto = Boolean(p.photo);
+  p.cardHalfH = p.hasPhoto ? PHOTO_HALF_H : PLATE_HALF_H;
+}
+
 // ─── Compute connecting lines ──────────────────────────────────────
-const positions = Object.fromEntries(people.map(p => [p.id, { x: p.x, y: p.y }]));
+const byId = Object.fromEntries(people.map(p => [p.id, p]));
 
 const lines = [];
 const seenMarriages = new Set();
 
 for (const p of people) {
-  if (p.spouse && positions[p.spouse]) {
+  if (p.spouse && byId[p.spouse]) {
     const key = [p.id, p.spouse].sort().join("|");
     if (!seenMarriages.has(key)) {
       seenMarriages.add(key);
-      const sp = positions[p.spouse];
+      const sp = byId[p.spouse];
+      // Marriage tie: a short horizontal stroke joining the facing
+      // sides of the two cards at their shared row centre. Anchoring at
+      // the centre (rather than a card edge) keeps the tie level even
+      // when a photo card is married to a shorter name-plate.
       lines.push({
         type: "marriage",
-        x1: Math.min(p.x, sp.x) + 84, y1: p.y + 100,
-        x2: Math.max(p.x, sp.x) - 84, y2: sp.y + 100,
+        x1: Math.min(p.x, sp.x) + 84, y1: p.y,
+        x2: Math.max(p.x, sp.x) - 84, y2: sp.y,
       });
     }
   }
 
   if (p.parents && p.parents.length === 2) {
-    const a = positions[p.parents[0]];
-    const b = positions[p.parents[1]];
+    const a = byId[p.parents[0]];
+    const b = byId[p.parents[1]];
     if (a && b) {
+      // Descent: a soft drop-line from the middle of the parents'
+      // marriage tie down to the top edge of the child's card.
       lines.push({
         type: "descent",
         midX: (a.x + b.x) / 2,
-        midY: (a.y + b.y) / 2 + 100,
+        midY: (a.y + b.y) / 2,
         childX: p.x,
-        childY: p.y - 100,
+        childY: p.y - p.cardHalfH,
       });
     }
   }
