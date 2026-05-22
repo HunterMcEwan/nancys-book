@@ -40,13 +40,14 @@ PORTRAITS = [
     (2, 169, "bo",               260, 171, 600, 738),
     # Oswald Beverley McEwan — WWII Army officer portrait (b002/p181);
     # tight on cap-brim + face, kept inside photo bounds.
-    (2, 181, "oswald",           370, 310, 480, 590),
+    (2, 181, "oswald",           430, 310, 480, 590),
     # Mary Ann Walker — vignette studio portrait c. 1920 ("about 2") (b002/p087)
     (2,  87, "mary_ann",         760, 1180, 520, 540),
-    # Samuel Gaillard FitzSimons Sr. — oval bust portrait (b001/p312, upper-center)
-    (1, 312, "sgfs_sr",          400,  20, 480, 560),
-    # Mary Anne Perry "Minnie" — cabinet card (b001/p312, upper-right)
-    (1, 312, "minnie",           890,  10, 470, 590),
+    # Samuel Gaillard FitzSimons Sr. & Mary Anne Perry "Minnie" — the
+    # paired cabinet-card portraits at the top of the family page
+    # book-001/p339 (same page as their children's portraits).
+    (1, 339, "sgfs_sr",          135,  90, 320, 395),
+    (1, 339, "minnie",          1345, 110, 320, 395),
     # Christopher FitzSimons the emigrant — painted portrait, b001/p002 (left)
     (1,   2, "emigrant",          110, 250, 740, 900),
     # Catherine Pritchard FitzSimons — painted portrait with her daughter, b001/p002 (right)
@@ -136,12 +137,12 @@ PORTRAITS = [
     # NC historian, author of *Along the Banks of the Oklawaha*, WWI
     # Marine medic (Navy Cross). Portrait from the 1974 Times-News
     # interview clipping on book-001/p584.
-    (1, 584, "frank_lockwood_fs_sr", 680,  590, 200, 246),
+    (1, 584, "frank_lockwood_fs_sr", 680,  560, 200, 246),
 
     # Amy's three siblings who survived to adulthood — the lower-row
     # studio portraits on the family page book-001/p339.
     (1, 339, "theodore_barker_fs",   500,  808, 280, 344),
-    (1, 339, "mary_annie_fs",        890,  730, 300, 369),
+    (1, 339, "mary_annie_fs",        910,  730, 300, 369),
     (1, 339, "sgfs_jr",             1360,  798, 280, 344),
 ]
 
