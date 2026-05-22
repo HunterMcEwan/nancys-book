@@ -5,6 +5,11 @@
 // the people and emits `lines` — marriage lines as straight strokes
 // between portrait pairs, parent → child lines as soft quadratic Béziers
 // from the parents' midpoint down to the child's portrait top.
+//
+// An optional `fsId` (e.g. "GQ5P-21K") is a person's FamilySearch tree
+// ID. When set, the card shows a small badge linking to that
+// FamilySearch profile; people without one simply get no badge. Add
+// IDs here as they are found — the cross-reference fills in over time.
 
 const VIEW_W = 4820;
 const VIEW_H = 2020;
@@ -359,6 +364,7 @@ const people = [
   // Samuel Gaillard Sr. + Minnie's children — Amy and her siblings
   {
     id: "jpw_sr",
+    fsId: "GQ5P-55P",
     name: "James Pickens Walker Sr.",
     nickname: "Jamie / Puck",
     dates: "1883–1960",
@@ -370,6 +376,7 @@ const people = [
   },
   {
     id: "amy",
+    fsId: "GQ5P-21K",
     name: "Amy Ann Perry FitzSimons",
     nickname: "Amy",
     dates: "1888–1973",
@@ -576,6 +583,7 @@ const people = [
   // ─── Generation 2: Walker children + spouses ─────────────────────
   {
     id: "buzzie",
+    fsId: "GXVF-WYY",
     name: "Amy Perry Walker",
     nickname: "Buzzie",
     dates: "1910–1911",
@@ -587,6 +595,7 @@ const people = [
   },
   {
     id: "bo",
+    fsId: "GXVF-8TW",
     name: "James Pickens Walker Jr.",
     nickname: "Bo",
     dates: "1912–1969",
@@ -607,6 +616,7 @@ const people = [
   },
   {
     id: "dee",
+    fsId: "KFVN-GQJ",
     name: "Emma Dee Walker Corbell",
     nickname: "Dee",
     dates: "1915–1959",
@@ -626,6 +636,7 @@ const people = [
   },
   {
     id: "mary_ann",
+    fsId: "GQ52-1RW",
     name: "Mary Ann Walker McEwan",
     dates: "1918–1975",
     note: "Hunter's grandmother",

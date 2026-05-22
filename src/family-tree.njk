@@ -4,6 +4,23 @@ title: Family Tree
 permalink: /family-tree/
 ---
 
+{# A small corner badge linking a person to their FamilySearch profile.
+   Emitted only when the person has an `fsId`; it is a link in its own
+   right, distinct from the portrait link to the source album page. #}
+{% macro fsBadge(fsId, cx, cy) %}
+  <a href="https://www.familysearch.org/tree/person/details/{{ fsId }}"
+     class="ft-fs-badge"
+     target="_blank" rel="noopener"
+     aria-label="View this person on FamilySearch (opens in a new tab)">
+    <title>View on FamilySearch</title>
+    <circle class="ft-fs-badge__disc" cx="{{ cx }}" cy="{{ cy }}" r="15"/>
+    <g class="ft-fs-badge__glyph" transform="translate({{ cx }}, {{ cy }})">
+      <path d="M 0 -9 L 7.5 5.5 L -7.5 5.5 Z"/>
+      <rect x="-1.8" y="5" width="3.6" height="4.4"/>
+    </g>
+  </a>
+{% endmacro %}
+
 <section class="family-tree-page">
 
 <header class="family-tree-page__header">
@@ -84,6 +101,7 @@ permalink: /family-tree/
         {% if p.note %}
           <text class="ft-note" x="0" y="{{ captionY }}" text-anchor="middle">{{ p.note }}</text>
         {% endif %}
+        {% if p.fsId %}{{ fsBadge(p.fsId, 53, -69) }}{% endif %}
       {% else %}
         {# Compact name-plate for people with no photograph: name,
            nickname, and dates set inside the plaque; note below it. #}
@@ -106,6 +124,7 @@ permalink: /family-tree/
         {% if p.note %}
           <text class="ft-note" x="0" y="50" text-anchor="middle">{{ p.note }}</text>
         {% endif %}
+        {% if p.fsId %}{{ fsBadge(p.fsId, 66, -19) }}{% endif %}
       {% endif %}
     </g>
   {% endfor %}
