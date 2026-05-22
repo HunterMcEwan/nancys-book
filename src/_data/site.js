@@ -6,8 +6,8 @@ module.exports = {
     "documenting the FitzSimons family — emigrants from Dundalk, Ireland, " +
     "with branches into the Hampton, Hammond, Pritchard, Stoney, and Gaillard " +
     "families of South Carolina.",
-  // Update this when you set up a custom domain
-  url: "https://nancys-book.goodhunter.workers.dev",
+  // Canonical site URL (no trailing slash) — the registered domain.
+  url: "https://www.fitzsimons-scrapbook.com",
   // Public URL of the Cloudflare R2 bucket holding the 4000px archival
   // originals (no trailing slash). Per-page originals live at:
   //   <originalsUrl>/book-NNN/NNN.jpg
