@@ -6,7 +6,7 @@
 // between portrait pairs, parent → child lines as soft quadratic Béziers
 // from the parents' midpoint down to the child's portrait top.
 
-const VIEW_W = 4540;
+const VIEW_W = 4820;
 const VIEW_H = 2020;
 
 // Row centre-lines. Amy's whole generation — her siblings AND her
@@ -316,7 +316,7 @@ const people = [
     photoLink: "/books/book-001/272/",
     parents: ["christopher_3rd", "susan_milliken_barker"],
     spouse: "susan_lockwood",
-    x: 4170, y: ROW.gen_0, tilt: 2,
+    x: 4360, y: ROW.gen_0, tilt: 2,
   },
   {
     id: "susan_lockwood",
@@ -325,7 +325,7 @@ const people = [
     photo: "/books/book-001/images/portrait/553-susan_lockwood.jpg",
     photoLink: "/books/book-001/553/",
     spouse: "gaillie_fs",
-    x: 4350, y: ROW.gen_0, tilt: -1.5,
+    x: 4540, y: ROW.gen_0, tilt: -1.5,
   },
 
   // ─── Generation 1: Amy, her siblings, and her first cousins ──────
@@ -374,8 +374,8 @@ const people = [
     nickname: "Amy",
     dates: "1888–1973",
     note: "the compiler of this album",
-    photo: "/books/book-002/images/portrait/047-amy.jpg",
-    photoLink: "/books/book-002/047/",
+    photo: "/books/book-001/images/portrait/339-amy.jpg",
+    photoLink: "/books/book-001/339/",
     parents: ["sgfs_sr", "minnie"],
     spouse: "jpw_sr",
     x: 820, y: ROW.gen_1, tilt: 1.5,
@@ -453,8 +453,8 @@ const people = [
     name: "John McCrady FitzSimons",
     dates: "",
     note: "U.S. Navy, WWI",
-    photo: "/books/book-001/images/portrait/443-john_mccrady_fs.jpg",
-    photoLink: "/books/book-001/443/",
+    photo: "/books/book-001/images/portrait/469-john_mccrady_fs.jpg",
+    photoLink: "/books/book-001/469/",
     parents: ["theodore_stoney_fs", "sabina_mccrady"],
     x: 2370, y: ROW.gen_1, tilt: -1,
   },
@@ -463,8 +463,8 @@ const people = [
     name: "Louisa de Berniere FitzSimons",
     dates: "",
     note: "GA welfare administrator",
-    photo: "/books/book-001/images/portrait/443-louisa_de_burian_fs.jpg",
-    photoLink: "/books/book-001/443/",
+    photo: "/books/book-001/images/portrait/469-louisa_de_burian_fs.jpg",
+    photoLink: "/books/book-001/469/",
     parents: ["theodore_stoney_fs", "sabina_mccrady"],
     x: 2560, y: ROW.gen_1, tilt: 1,
   },
@@ -541,7 +541,7 @@ const people = [
     x: 4010, y: ROW.gen_1, tilt: -1,
   },
 
-  // Gaillie + Susan Lockwood's son
+  // Gaillie + Susan Lockwood's three children
   {
     id: "frank_lockwood_fs_sr",
     name: "Frank Lockwood FitzSimons Sr.",
@@ -551,6 +551,26 @@ const people = [
     photoLink: "/books/book-001/584/",
     parents: ["gaillie_fs", "susan_lockwood"],
     x: 4260, y: ROW.gen_1, tilt: 1.5,
+  },
+  {
+    id: "ellen_milliken_fs_2",
+    name: "Ellen Milliken FitzSimons",
+    dates: "b. 1900",
+    note: "named for her aunt, the Charleston librarian",
+    photo: "/books/book-001/images/portrait/553-ellen_milliken_fs_2.jpg",
+    photoLink: "/books/book-001/553/",
+    parents: ["gaillie_fs", "susan_lockwood"],
+    x: 4450, y: ROW.gen_1, tilt: -1,
+  },
+  {
+    id: "katharine_gaillard_fs",
+    name: "Katharine Gaillard FitzSimons",
+    dates: "b. 1902",
+    note: "m. Charles Hardy Waterfall",
+    photo: "/books/book-001/images/portrait/553-katharine_gaillard_fs.jpg",
+    photoLink: "/books/book-001/553/",
+    parents: ["gaillie_fs", "susan_lockwood"],
+    x: 4640, y: ROW.gen_1, tilt: 1,
   },
 
   // ─── Generation 2: Walker children + spouses ─────────────────────

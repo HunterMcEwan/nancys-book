@@ -25,8 +25,9 @@ ROOT = Path(__file__).resolve().parent.parent
 # coordinates. The output is saved to
 #   src/books/book-N/images/portrait/PAGE-PERSON_ID.jpg
 PORTRAITS = [
-    # Amy Ann Perry FitzSimons — oval studio portrait, 1905 (b002/p047)
-    (2,  47, "amy",              430, 290, 600, 770),
+    # Amy Ann Perry FitzSimons — the cloche-hat portrait at lower-left
+    # of the family page book-001/p339 (same page as her siblings).
+    (1, 339, "amy",              130, 750, 320, 395),
     # All face crops below target the SVG card aperture aspect ratio
     # of 140/172 ≈ 0.81 (w/h), so the displayed image isn't sliced at
     # top/bottom. Face is vertically centered where the source photo
@@ -94,7 +95,7 @@ PORTRAITS = [
     (1, 272, "theodore_stoney_fs",   216, 1000, 220, 290),
     (1, 272, "ellen_milliken_fs",    461, 1020, 220, 290),
     (1, 272, "w_huger_fs",           720,  980, 180, 222),
-    (1, 272, "gaillie_fs",            81, 1160, 220, 290),
+    (1, 272, "gaillie_fs",            80, 1060, 220, 290),
 
     # ── Amy's FitzSimons first cousins (children of her father's
     # siblings). Each crop is hand-tuned per source page. Several of
@@ -112,7 +113,7 @@ PORTRAITS = [
     # William Huger + Annie Cain children — three oval portraits in
     # mid-row of book-001/p487 (in caption order L→R: Cain, W. Huger
     # Jr., Sam the aviator), plus Marguerite and Reginald below.
-    (1, 487, "cain_fs",              820,  560, 220, 280),
+    (1, 487, "cain_fs",              720,  560, 220, 280),
     (1, 487, "huger_jr_fs",          1090, 560, 220, 280),
     # Sam aviator's iconic full-length WWI uniform portrait is on
     # book-001/p470 (top-left), captioned "Samuel G. FitzSimons /
@@ -127,11 +128,11 @@ PORTRAITS = [
     # centre of book-001/p441.
     (1, 441, "christopher_seaman_son", 730, 990, 260, 320),
 
-    # Theodore Stoney's children — John McCrady (Navy uniform, WWI)
-    # and Louisa de Berniere ("Louiza F.S." in the album hand), both
-    # on book-001/p443.
-    (1, 443, "louisa_de_burian_fs",   80,   90, 220, 280),
-    (1, 443, "john_mccrady_fs",       90,  660, 180, 222),
+    # Theodore Stoney "Tote"'s children — John McCrady (Navy uniform,
+    # WWI) and Louisa de Berniere — from the Theodore Stoney family
+    # page book-001/p469 (same page as their mother and sister).
+    (1, 469, "louisa_de_burian_fs",  740,  930, 280, 345),
+    (1, 469, "john_mccrady_fs",      180, 1010, 220, 270),
 
     # Frank Lockwood FitzSimons Sr. (Amy's first cousin) — Hendersonville
     # NC historian, author of *Along the Banks of the Oklawaha*, WWI
@@ -160,6 +161,10 @@ PORTRAITS = [
     (1, 311, "susan_milliken_allison", 230, 925, 220, 271),
     # Annie Cain — oval bust portrait, top-right of book-001/p487.
     (1, 487, "annie_cain",          1340,   58, 280, 345),
+    # Gaillie + Susan Lockwood's other two children — Ellen Milliken
+    # (II) and Katharine Gaillard — from the Gaillie family page p553.
+    (1, 553, "ellen_milliken_fs_2",  170,  870, 220, 271),
+    (1, 553, "katharine_gaillard_fs", 1370, 985, 240, 296),
 ]
 
 
