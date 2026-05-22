@@ -477,7 +477,7 @@ const people = [
   },
   {
     id: "theodora_lynch_fs",
-    name: "Theodora Lynch FitzSimons",
+    name: "Theodore Lynch FitzSimons",
     dates: "",
     photo: "/books/book-001/images/portrait/469-theodora_lynch_fs.jpg",
     photoLink: "/books/book-001/469/",
