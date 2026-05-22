@@ -164,7 +164,7 @@ PORTRAITS = [
     # Gaillie + Susan Lockwood's other two children — Ellen Milliken
     # (II) and Katharine Gaillard — from the Gaillie family page p553.
     (1, 553, "ellen_milliken_fs_2",  170,  870, 220, 271),
-    (1, 553, "katharine_gaillard_fs", 1370, 985, 240, 296),
+    (1, 553, "katharine_gaillard_fs", 1420, 985, 240, 296),
 ]
 
 

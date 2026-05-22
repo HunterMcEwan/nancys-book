@@ -545,7 +545,7 @@ const people = [
   {
     id: "frank_lockwood_fs_sr",
     name: "Frank Lockwood FitzSimons Sr.",
-    dates: "",
+    dates: "1896–1980",
     note: "Hendersonville NC historian; Navy Cross, WWI",
     photo: "/books/book-001/images/portrait/584-frank_lockwood_fs_sr.jpg",
     photoLink: "/books/book-001/584/",
