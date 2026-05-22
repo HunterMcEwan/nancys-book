@@ -6,20 +6,20 @@
 // between portrait pairs, parent → child lines as soft quadratic Béziers
 // from the parents' midpoint down to the child's portrait top.
 
-const VIEW_W = 3000;
-const VIEW_H = 2380;
+const VIEW_W = 4540;
+const VIEW_H = 2020;
 
-// Row centre-lines. The upper generations are pulled close together —
-// most of their people have no photograph and render as compact
-// name-plates — while the lower, photo-heavy rows are given more room.
+// Row centre-lines. Amy's whole generation — her siblings AND her
+// FitzSimons first cousins — share a single wide row (gen_1), so the
+// canvas is much wider than it is tall. Each parent couple in the rows
+// above is positioned over the centre of its children below.
 const ROW = {
-  gen_minus_3:    200,   // Christopher the emigrant + Catherine Pritchard
-  gen_minus_2:    440,   // Christopher 2nd + siblings
-  gen_minus_1:    660,   // Dr. Christopher 3rd + siblings
-  gen_0:         1030,   // Amy's grandparents (SGFS Sr. & Minnie + siblings)
-  gen_1_cousins: 1390,   // Amy's first cousins on the FitzSimons side (sub-row)
-  gen_1:         1760,   // Amy + Jamie + Amy's surviving siblings + spouses
-  gen_2:         2140,   // Walker children + spouses
+  gen_minus_3:  200,   // Christopher the emigrant + Catherine Pritchard
+  gen_minus_2:  440,   // children of the emigrant (Christopher 2nd + sibs)
+  gen_minus_1:  660,   // children of Christopher 2nd (Dr. Christopher + sibs)
+  gen_0:       1030,   // Dr. Christopher's children — Amy's parents' row
+  gen_1:       1400,   // Amy + her siblings + her FitzSimons first cousins
+  gen_2:       1780,   // Walker children + spouses
 };
 
 const people = [
@@ -33,7 +33,7 @@ const people = [
     photo: "/books/book-001/images/portrait/002-emigrant.jpg",
     photoLink: "/books/book-001/002/",
     spouse: "catherine_pritchard",
-    x: 1000, y: ROW.gen_minus_3, tilt: -1.5,
+    x: 2435, y: ROW.gen_minus_3, tilt: -1.5,
   },
   {
     id: "catherine_pritchard",
@@ -43,13 +43,10 @@ const people = [
     photo: "/books/book-001/images/portrait/002-catherine_pritchard.jpg",
     photoLink: "/books/book-001/002/",
     spouse: "emigrant",
-    x: 1180, y: ROW.gen_minus_3, tilt: 2,
+    x: 2615, y: ROW.gen_minus_3, tilt: 2,
   },
 
   // ─── Generation −2: children of the emigrant ─────────────────────
-  // Christopher emigrant + Catherine Pritchard bore 10+ children;
-  // four survived to maturity. Christopher 2nd (Amy's direct line) is
-  // centered; Ann, Paul, and Catherine fan out either side.
   {
     id: "ann_fs",
     name: "Ann FitzSimons",
@@ -57,7 +54,7 @@ const people = [
     note: "mother of Lt. Gen. Wade Hampton III",
     parents: ["emigrant", "catherine_pritchard"],
     spouse: "wade_hampton_ii",
-    x: 200, y: ROW.gen_minus_2, tilt: -2,
+    x: 1700, y: ROW.gen_minus_2, tilt: -2,
   },
   {
     id: "wade_hampton_ii",
@@ -65,7 +62,7 @@ const people = [
     dates: "1791–1858",
     note: "m. Ann FitzSimons 1817",
     spouse: "ann_fs",
-    x: 380, y: ROW.gen_minus_2, tilt: 1,
+    x: 1880, y: ROW.gen_minus_2, tilt: 1,
   },
   {
     id: "christopher_2nd",
@@ -75,7 +72,7 @@ const people = [
     note: "died age 30 at Lexington, SC",
     parents: ["emigrant", "catherine_pritchard"],
     spouse: "elizabeth_porcher_stoney",
-    x: 1000, y: ROW.gen_minus_2, tilt: 1,
+    x: 2305, y: ROW.gen_minus_2, tilt: 1,
   },
   {
     id: "elizabeth_porcher_stoney",
@@ -83,7 +80,7 @@ const people = [
     dates: "1806–1873",
     note: "of the Stoney–Gaillard line",
     spouse: "christopher_2nd",
-    x: 1180, y: ROW.gen_minus_2, tilt: -2,
+    x: 2485, y: ROW.gen_minus_2, tilt: -2,
   },
   {
     id: "paul_emigrant_son",
@@ -92,7 +89,7 @@ const people = [
     note: "founded the Georgia FitzSimons branch",
     parents: ["emigrant", "catherine_pritchard"],
     spouse: "eleanor_nesbit_white",
-    x: 1500, y: ROW.gen_minus_2, tilt: -1,
+    x: 2900, y: ROW.gen_minus_2, tilt: -1,
   },
   {
     id: "eleanor_nesbit_white",
@@ -100,7 +97,7 @@ const people = [
     dates: "",
     note: "of Augusta, GA",
     spouse: "paul_emigrant_son",
-    x: 1680, y: ROW.gen_minus_2, tilt: 2,
+    x: 3080, y: ROW.gen_minus_2, tilt: 2,
   },
   {
     id: "catherine_fs_hammond",
@@ -109,7 +106,7 @@ const people = [
     note: "of Redcliffe, Beech Island, SC",
     parents: ["emigrant", "catherine_pritchard"],
     spouse: "gov_james_hammond",
-    x: 1880, y: ROW.gen_minus_2, tilt: 1.5,
+    x: 3350, y: ROW.gen_minus_2, tilt: 1.5,
   },
   {
     id: "gov_james_hammond",
@@ -117,12 +114,10 @@ const people = [
     dates: "1807–1864",
     note: "S.C. governor & U.S. senator",
     spouse: "catherine_fs_hammond",
-    x: 2060, y: ROW.gen_minus_2, tilt: -1.5,
+    x: 3530, y: ROW.gen_minus_2, tilt: -1.5,
   },
 
   // ─── Generation −1: children of Christopher 2nd ──────────────────
-  // Four surviving children per page 003: Christopher 3rd (the doctor),
-  // Peter Gaillard FS, Catherine Ann FS, and Paul FS.
   {
     id: "peter_gaillard_fs",
     name: "Peter Gaillard FitzSimons",
@@ -130,14 +125,14 @@ const people = [
     note: "of the Stoney–Gaillard line",
     parents: ["christopher_2nd", "elizabeth_porcher_stoney"],
     spouse: "julia_white",
-    x: 200, y: ROW.gen_minus_1, tilt: 1.5,
+    x: 1490, y: ROW.gen_minus_1, tilt: 1.5,
   },
   {
     id: "julia_white",
     name: "Julia White",
     dates: "",
     spouse: "peter_gaillard_fs",
-    x: 380, y: ROW.gen_minus_1, tilt: -1,
+    x: 1670, y: ROW.gen_minus_1, tilt: -1,
   },
   {
     id: "christopher_3rd",
@@ -149,7 +144,7 @@ const people = [
     photoLink: "/books/book-001/271/",
     parents: ["christopher_2nd", "elizabeth_porcher_stoney"],
     spouse: "susan_milliken_barker",
-    x: 1000, y: ROW.gen_minus_1, tilt: -1.5,
+    x: 2098, y: ROW.gen_minus_1, tilt: -1.5,
   },
   {
     id: "susan_milliken_barker",
@@ -159,7 +154,7 @@ const people = [
     photo: "/books/book-001/images/portrait/271-susan_milliken_barker.jpg",
     photoLink: "/books/book-001/271/",
     spouse: "christopher_3rd",
-    x: 1180, y: ROW.gen_minus_1, tilt: 2,
+    x: 2278, y: ROW.gen_minus_1, tilt: 2,
   },
   {
     id: "catherine_ann_fs",
@@ -167,7 +162,7 @@ const people = [
     dates: "",
     parents: ["christopher_2nd", "elizabeth_porcher_stoney"],
     spouse: "dr_robert_vaux",
-    x: 1500, y: ROW.gen_minus_1, tilt: 1,
+    x: 2700, y: ROW.gen_minus_1, tilt: 1,
   },
   {
     id: "dr_robert_vaux",
@@ -175,7 +170,7 @@ const people = [
     dates: "",
     note: "of Georgetown, SC",
     spouse: "catherine_ann_fs",
-    x: 1680, y: ROW.gen_minus_1, tilt: -2,
+    x: 2880, y: ROW.gen_minus_1, tilt: -2,
   },
   {
     id: "paul_fs_gen3",
@@ -183,7 +178,7 @@ const people = [
     dates: "",
     parents: ["christopher_2nd", "elizabeth_porcher_stoney"],
     spouse: "martha_selina_ford",
-    x: 1880, y: ROW.gen_minus_1, tilt: -1,
+    x: 3300, y: ROW.gen_minus_1, tilt: -1,
   },
   {
     id: "martha_selina_ford",
@@ -191,14 +186,12 @@ const people = [
     dates: "",
     note: "m. 1857",
     spouse: "paul_fs_gen3",
-    x: 2060, y: ROW.gen_minus_1, tilt: 1.5,
+    x: 3480, y: ROW.gen_minus_1, tilt: 1.5,
   },
 
-  // ─── Generation 0: Amy's parents' generation ─────────────────────
-  // (Amy's paternal in-laws — Samuel C. Walker + Emma Dee Pickens —
-  //  are omitted: they have no photo or dedicated page in the album.)
-
-  // SGFS Sr.'s elder brother "Kit" + wife
+  // ─── Generation 0: Dr. Christopher's children ────────────────────
+  // Amy's parents' generation. Each couple sits above the centre of
+  // its children in the wide gen_1 row below.
   {
     id: "kit",
     name: "Christopher FitzSimons Jr.",
@@ -209,7 +202,7 @@ const people = [
     photoLink: "/books/book-001/311/",
     parents: ["christopher_3rd", "susan_milliken_barker"],
     spouse: "frances_motte_huger",
-    x: 400, y: ROW.gen_0, tilt: -1,
+    x: 205, y: ROW.gen_0, tilt: -1,
   },
   {
     id: "frances_motte_huger",
@@ -219,10 +212,8 @@ const people = [
     photo: "/books/book-001/images/portrait/311-frances_motte_huger.jpg",
     photoLink: "/books/book-001/311/",
     spouse: "kit",
-    x: 580, y: ROW.gen_0, tilt: 2,
+    x: 385, y: ROW.gen_0, tilt: 2,
   },
-
-  // SGFS Sr. + Minnie (Amy's parents)
   {
     id: "sgfs_sr",
     name: "Samuel Gaillard FitzSimons Sr.",
@@ -232,7 +223,7 @@ const people = [
     photoLink: "/books/book-001/339/",
     parents: ["christopher_3rd", "susan_milliken_barker"],
     spouse: "minnie",
-    x: 780, y: ROW.gen_0, tilt: -1.5,
+    x: 1290, y: ROW.gen_0, tilt: -1.5,
   },
   {
     id: "minnie",
@@ -243,13 +234,8 @@ const people = [
     photo: "/books/book-001/images/portrait/339-minnie.jpg",
     photoLink: "/books/book-001/339/",
     spouse: "sgfs_sr",
-    x: 960, y: ROW.gen_0, tilt: 2,
+    x: 1470, y: ROW.gen_0, tilt: 2,
   },
-
-  // Remaining SGFS Sr. siblings (Amy's other paternal aunts & uncles).
-  // Portraits for Theodore Stoney, Ellen Milliken, William Huger, and
-  // Gaillie come from the c. 1890 adult group photograph of all seven
-  // Christopher-3rd children pasted on book-001 p272.
   {
     id: "theodore_stoney_fs",
     name: "Theodore Stoney FitzSimons",
@@ -259,7 +245,7 @@ const people = [
     photoLink: "/books/book-001/272/",
     parents: ["christopher_3rd", "susan_milliken_barker"],
     spouse: "sabina_mccrady",
-    x: 1160, y: ROW.gen_0, tilt: 1,
+    x: 2470, y: ROW.gen_0, tilt: 1,
   },
   {
     id: "sabina_mccrady",
@@ -268,7 +254,7 @@ const people = [
     photo: "/books/book-001/images/portrait/469-sabina_mccrady.jpg",
     photoLink: "/books/book-001/469/",
     spouse: "theodore_stoney_fs",
-    x: 1340, y: ROW.gen_0, tilt: -1.5,
+    x: 2650, y: ROW.gen_0, tilt: -1.5,
   },
   {
     id: "seaman",
@@ -278,7 +264,7 @@ const people = [
     photoLink: "/books/book-001/441/",
     parents: ["christopher_3rd", "susan_milliken_barker"],
     spouse: "henrietta_gaillard",
-    x: 1540, y: ROW.gen_0, tilt: -2,
+    x: 2910, y: ROW.gen_0, tilt: -2,
   },
   {
     id: "henrietta_gaillard",
@@ -288,7 +274,7 @@ const people = [
     photo: "/books/book-001/images/portrait/441-henrietta_gaillard.jpg",
     photoLink: "/books/book-001/441/",
     spouse: "seaman",
-    x: 1720, y: ROW.gen_0, tilt: 1.5,
+    x: 3090, y: ROW.gen_0, tilt: 1.5,
   },
   {
     id: "w_huger_fs",
@@ -298,7 +284,7 @@ const people = [
     photoLink: "/books/book-001/272/",
     parents: ["christopher_3rd", "susan_milliken_barker"],
     spouse: "annie_cain",
-    x: 1920, y: ROW.gen_0, tilt: 1.5,
+    x: 3540, y: ROW.gen_0, tilt: 1.5,
   },
   {
     id: "annie_cain",
@@ -307,7 +293,7 @@ const people = [
     photo: "/books/book-001/images/portrait/487-annie_cain.jpg",
     photoLink: "/books/book-001/487/",
     spouse: "w_huger_fs",
-    x: 2100, y: ROW.gen_0, tilt: -2,
+    x: 3720, y: ROW.gen_0, tilt: -2,
   },
   {
     id: "ellen_milliken_fs",
@@ -318,7 +304,7 @@ const people = [
     photo: "/books/book-001/images/portrait/272-ellen_milliken_fs.jpg",
     photoLink: "/books/book-001/272/",
     parents: ["christopher_3rd", "susan_milliken_barker"],
-    x: 2280, y: ROW.gen_0, tilt: -1,
+    x: 3950, y: ROW.gen_0, tilt: -1,
   },
   {
     id: "gaillie_fs",
@@ -330,7 +316,7 @@ const people = [
     photoLink: "/books/book-001/272/",
     parents: ["christopher_3rd", "susan_milliken_barker"],
     spouse: "susan_lockwood",
-    x: 2480, y: ROW.gen_0, tilt: 2,
+    x: 4170, y: ROW.gen_0, tilt: 2,
   },
   {
     id: "susan_lockwood",
@@ -339,11 +325,15 @@ const people = [
     photo: "/books/book-001/images/portrait/553-susan_lockwood.jpg",
     photoLink: "/books/book-001/553/",
     spouse: "gaillie_fs",
-    x: 2660, y: ROW.gen_0, tilt: -1.5,
+    x: 4350, y: ROW.gen_0, tilt: -1.5,
   },
 
-  // ─── gen_1 sub-row: Amy's first cousins on the FitzSimons side ──
-  // Two of Kit's children
+  // ─── Generation 1: Amy, her siblings, and her first cousins ──────
+  // One wide row. Each family cluster sits below its parents in gen_0:
+  // Kit's children, then Samuel Gaillard Sr.'s (Amy's own family),
+  // then Theodore Stoney's, Seaman's, William Huger's, and Gaillie's.
+
+  // Kit + Frances Huger's children
   {
     id: "susan_milliken_allison",
     name: "Susan Milliken FitzSimons",
@@ -352,7 +342,7 @@ const people = [
     photo: "/books/book-001/images/portrait/311-susan_milliken_allison.jpg",
     photoLink: "/books/book-001/311/",
     parents: ["kit", "frances_motte_huger"],
-    x: 410, y: ROW.gen_1_cousins, tilt: -1,
+    x: 200, y: ROW.gen_1, tilt: -1,
   },
   {
     id: "christopher_5th",
@@ -363,117 +353,10 @@ const people = [
     photo: "/books/book-001/images/portrait/304-christopher_5th.jpg",
     photoLink: "/books/book-001/304/",
     parents: ["kit", "frances_motte_huger"],
-    x: 590, y: ROW.gen_1_cousins, tilt: 1.5,
-  },
-  // Theodore Stoney's three children
-  {
-    id: "john_mccrady_fs",
-    name: "John McCrady FitzSimons",
-    dates: "",
-    note: "U.S. Navy, WWI",
-    photo: "/books/book-001/images/portrait/443-john_mccrady_fs.jpg",
-    photoLink: "/books/book-001/443/",
-    parents: ["theodore_stoney_fs", "sabina_mccrady"],
-    x: 820, y: ROW.gen_1_cousins, tilt: -1,
-  },
-  {
-    id: "louisa_de_burian_fs",
-    name: "Louisa de Berniere FitzSimons",
-    dates: "",
-    note: "GA welfare administrator",
-    photo: "/books/book-001/images/portrait/443-louisa_de_burian_fs.jpg",
-    photoLink: "/books/book-001/443/",
-    parents: ["theodore_stoney_fs", "sabina_mccrady"],
-    x: 1000, y: ROW.gen_1_cousins, tilt: 1,
-  },
-  {
-    id: "theodora_lynch_fs",
-    name: "Theodora Lynch FitzSimons",
-    dates: "",
-    photo: "/books/book-001/images/portrait/469-theodora_lynch_fs.jpg",
-    photoLink: "/books/book-001/469/",
-    parents: ["theodore_stoney_fs", "sabina_mccrady"],
-    x: 1180, y: ROW.gen_1_cousins, tilt: -1.5,
-  },
-  // Seaman + Henrietta's son
-  {
-    id: "christopher_seaman_son",
-    name: "Christopher FitzSimons",
-    dates: "1888–1898",
-    note: "d. at Waycross, GA, age 10",
-    photo: "/books/book-001/images/portrait/441-christopher_seaman_son.jpg",
-    photoLink: "/books/book-001/441/",
-    parents: ["seaman", "henrietta_gaillard"],
-    x: 1410, y: ROW.gen_1_cousins, tilt: 1,
-  },
-  // William Huger + Annie Cain's five children
-  {
-    id: "cain_fs",
-    name: "James Cain FitzSimons",
-    nickname: "Cain",
-    dates: "b. 1889",
-    photo: "/books/book-001/images/portrait/487-cain_fs.jpg",
-    photoLink: "/books/book-001/487/",
-    parents: ["w_huger_fs", "annie_cain"],
-    x: 1640, y: ROW.gen_1_cousins, tilt: -1,
-  },
-  {
-    id: "huger_jr_fs",
-    name: "William Huger FitzSimons Jr.",
-    dates: "",
-    photo: "/books/book-001/images/portrait/487-huger_jr_fs.jpg",
-    photoLink: "/books/book-001/487/",
-    parents: ["w_huger_fs", "annie_cain"],
-    x: 1820, y: ROW.gen_1_cousins, tilt: 1,
-  },
-  {
-    id: "sam_aviator_fs",
-    name: "Samuel Gaillard FitzSimons",
-    nickname: "the WWI aviator",
-    dates: "c. 1894–1932",
-    note: "founded the Lost Battalion",
-    photo: "/books/book-001/images/portrait/470-sam_aviator_fs.jpg",
-    photoLink: "/books/book-001/470/",
-    parents: ["w_huger_fs", "annie_cain"],
-    x: 2000, y: ROW.gen_1_cousins, tilt: -1.5,
-  },
-  {
-    id: "marguerite_fs",
-    name: "Marguerite FitzSimons",
-    dates: "",
-    note: "m. Dr. Robert Pringle",
-    photo: "/books/book-001/images/portrait/487-marguerite_fs.jpg",
-    photoLink: "/books/book-001/487/",
-    parents: ["w_huger_fs", "annie_cain"],
-    x: 2180, y: ROW.gen_1_cousins, tilt: 1.5,
-  },
-  {
-    id: "reginald_fs",
-    name: "Reginald FitzSimons",
-    dates: "",
-    photo: "/books/book-001/images/portrait/487-reginald_fs.jpg",
-    photoLink: "/books/book-001/487/",
-    parents: ["w_huger_fs", "annie_cain"],
-    x: 2360, y: ROW.gen_1_cousins, tilt: -1,
-  },
-  // Frank Lockwood FitzSimons Sr. — first cousin to Amy on the FS side,
-  // son of Gaillard Stoney "Gaillie" FitzSimons and Susan Lockwood.
-  // His middle name carries his mother's surname.
-  {
-    id: "frank_lockwood_fs_sr",
-    name: "Frank Lockwood FitzSimons Sr.",
-    dates: "",
-    note: "Hendersonville NC historian; Navy Cross, WWI",
-    photo: "/books/book-001/images/portrait/584-frank_lockwood_fs_sr.jpg",
-    photoLink: "/books/book-001/584/",
-    parents: ["gaillie_fs", "susan_lockwood"],
-    x: 2590, y: ROW.gen_1_cousins, tilt: 1.5,
+    x: 390, y: ROW.gen_1, tilt: 1.5,
   },
 
-  // ─── Generation 1: Amy + Jamie + Amy's siblings ────────────────
-  // Amy and Jamie shifted slightly right of their old position so the
-  // descent line from SGFS Sr. + Minnie (midpoint 1090) lands close to
-  // Amy, and so Amy's surviving FS siblings can sit just to her right.
+  // Samuel Gaillard Sr. + Minnie's children — Amy and her siblings
   {
     id: "jpw_sr",
     name: "James Pickens Walker Sr.",
@@ -483,7 +366,7 @@ const people = [
     photo: "/books/book-002/images/portrait/057-jpw_sr.jpg",
     photoLink: "/books/book-002/057/",
     spouse: "amy",
-    x: 340, y: ROW.gen_1, tilt: -2,
+    x: 640, y: ROW.gen_1, tilt: -2,
   },
   {
     id: "amy",
@@ -495,19 +378,16 @@ const people = [
     photoLink: "/books/book-002/047/",
     parents: ["sgfs_sr", "minnie"],
     spouse: "jpw_sr",
-    x: 520, y: ROW.gen_1, tilt: 1.5,
+    x: 820, y: ROW.gen_1, tilt: 1.5,
   },
-  // Dunkin Perry FitzSimons — Amy's brother who died on her 7th
-  // birthday. Rendered as a small commemoration card.
   {
     id: "dunkin_perry_fs",
     name: "Dunkin Perry FitzSimons",
     dates: "1893–1895",
     note: "d. of diphtheria on Amy's 7th birthday",
     parents: ["sgfs_sr", "minnie"],
-    x: 770, y: ROW.gen_1, tilt: -1,
+    x: 1010, y: ROW.gen_1, tilt: -1,
   },
-  // Amy's three surviving FS siblings and their spouses
   {
     id: "theodore_barker_fs",
     name: "Theodore Barker FitzSimons",
@@ -516,14 +396,14 @@ const people = [
     photoLink: "/books/book-001/339/",
     parents: ["sgfs_sr", "minnie"],
     spouse: "clara_mueller",
-    x: 1020, y: ROW.gen_1, tilt: 1,
+    x: 1200, y: ROW.gen_1, tilt: 1,
   },
   {
     id: "clara_mueller",
     name: "Clara Hamilton Mueller",
     dates: "",
     spouse: "theodore_barker_fs",
-    x: 1200, y: ROW.gen_1, tilt: -2,
+    x: 1380, y: ROW.gen_1, tilt: -2,
   },
   {
     id: "mary_annie_fs",
@@ -535,7 +415,7 @@ const people = [
     photoLink: "/books/book-001/339/",
     parents: ["sgfs_sr", "minnie"],
     spouse: "donald_mckay_allston",
-    x: 1450, y: ROW.gen_1, tilt: -1,
+    x: 1570, y: ROW.gen_1, tilt: -1,
   },
   {
     id: "donald_mckay_allston",
@@ -543,7 +423,7 @@ const people = [
     dates: "",
     note: "of John's Island, SC",
     spouse: "mary_annie_fs",
-    x: 1630, y: ROW.gen_1, tilt: 2,
+    x: 1750, y: ROW.gen_1, tilt: 2,
   },
   {
     id: "sgfs_jr",
@@ -554,7 +434,7 @@ const people = [
     photoLink: "/books/book-001/339/",
     parents: ["sgfs_sr", "minnie"],
     spouse: "mary_hadlock",
-    x: 1880, y: ROW.gen_1, tilt: 1.5,
+    x: 1940, y: ROW.gen_1, tilt: 1.5,
   },
   {
     id: "mary_hadlock",
@@ -564,7 +444,113 @@ const people = [
     photo: "/books/book-001/images/portrait/366-mary_hadlock.jpg",
     photoLink: "/books/book-001/366/",
     spouse: "sgfs_jr",
-    x: 2060, y: ROW.gen_1, tilt: -1,
+    x: 2120, y: ROW.gen_1, tilt: -1,
+  },
+
+  // Theodore Stoney + Sabina McCrady's children
+  {
+    id: "john_mccrady_fs",
+    name: "John McCrady FitzSimons",
+    dates: "",
+    note: "U.S. Navy, WWI",
+    photo: "/books/book-001/images/portrait/443-john_mccrady_fs.jpg",
+    photoLink: "/books/book-001/443/",
+    parents: ["theodore_stoney_fs", "sabina_mccrady"],
+    x: 2370, y: ROW.gen_1, tilt: -1,
+  },
+  {
+    id: "louisa_de_burian_fs",
+    name: "Louisa de Berniere FitzSimons",
+    dates: "",
+    note: "GA welfare administrator",
+    photo: "/books/book-001/images/portrait/443-louisa_de_burian_fs.jpg",
+    photoLink: "/books/book-001/443/",
+    parents: ["theodore_stoney_fs", "sabina_mccrady"],
+    x: 2560, y: ROW.gen_1, tilt: 1,
+  },
+  {
+    id: "theodora_lynch_fs",
+    name: "Theodora Lynch FitzSimons",
+    dates: "",
+    photo: "/books/book-001/images/portrait/469-theodora_lynch_fs.jpg",
+    photoLink: "/books/book-001/469/",
+    parents: ["theodore_stoney_fs", "sabina_mccrady"],
+    x: 2750, y: ROW.gen_1, tilt: -1.5,
+  },
+
+  // Seaman + Henrietta's only child
+  {
+    id: "christopher_seaman_son",
+    name: "Christopher FitzSimons",
+    dates: "1888–1898",
+    note: "d. at Waycross, GA, age 10",
+    photo: "/books/book-001/images/portrait/441-christopher_seaman_son.jpg",
+    photoLink: "/books/book-001/441/",
+    parents: ["seaman", "henrietta_gaillard"],
+    x: 3000, y: ROW.gen_1, tilt: 1,
+  },
+
+  // William Huger + Annie Cain's five children
+  {
+    id: "cain_fs",
+    name: "James Cain FitzSimons",
+    nickname: "Cain",
+    dates: "b. 1889",
+    photo: "/books/book-001/images/portrait/487-cain_fs.jpg",
+    photoLink: "/books/book-001/487/",
+    parents: ["w_huger_fs", "annie_cain"],
+    x: 3250, y: ROW.gen_1, tilt: -1,
+  },
+  {
+    id: "huger_jr_fs",
+    name: "William Huger FitzSimons Jr.",
+    dates: "",
+    photo: "/books/book-001/images/portrait/487-huger_jr_fs.jpg",
+    photoLink: "/books/book-001/487/",
+    parents: ["w_huger_fs", "annie_cain"],
+    x: 3440, y: ROW.gen_1, tilt: 1,
+  },
+  {
+    id: "sam_aviator_fs",
+    name: "Samuel Gaillard FitzSimons",
+    nickname: "the WWI aviator",
+    dates: "c. 1894–1932",
+    note: "founded the Lost Battalion",
+    photo: "/books/book-001/images/portrait/470-sam_aviator_fs.jpg",
+    photoLink: "/books/book-001/470/",
+    parents: ["w_huger_fs", "annie_cain"],
+    x: 3630, y: ROW.gen_1, tilt: -1.5,
+  },
+  {
+    id: "marguerite_fs",
+    name: "Marguerite FitzSimons",
+    dates: "",
+    note: "m. Dr. Robert Pringle",
+    photo: "/books/book-001/images/portrait/487-marguerite_fs.jpg",
+    photoLink: "/books/book-001/487/",
+    parents: ["w_huger_fs", "annie_cain"],
+    x: 3820, y: ROW.gen_1, tilt: 1.5,
+  },
+  {
+    id: "reginald_fs",
+    name: "Reginald FitzSimons",
+    dates: "",
+    photo: "/books/book-001/images/portrait/487-reginald_fs.jpg",
+    photoLink: "/books/book-001/487/",
+    parents: ["w_huger_fs", "annie_cain"],
+    x: 4010, y: ROW.gen_1, tilt: -1,
+  },
+
+  // Gaillie + Susan Lockwood's son
+  {
+    id: "frank_lockwood_fs_sr",
+    name: "Frank Lockwood FitzSimons Sr.",
+    dates: "",
+    note: "Hendersonville NC historian; Navy Cross, WWI",
+    photo: "/books/book-001/images/portrait/584-frank_lockwood_fs_sr.jpg",
+    photoLink: "/books/book-001/584/",
+    parents: ["gaillie_fs", "susan_lockwood"],
+    x: 4260, y: ROW.gen_1, tilt: 1.5,
   },
 
   // ─── Generation 2: Walker children + spouses ─────────────────────
@@ -577,7 +563,7 @@ const people = [
     photo: "/books/book-001/images/portrait/392-buzzie.jpg",
     photoLink: "/books/book-001/392/",
     parents: ["jpw_sr", "amy"],
-    x: 130, y: ROW.gen_2, tilt: -1,
+    x: 175, y: ROW.gen_2, tilt: -1,
   },
   {
     id: "bo",
@@ -589,7 +575,7 @@ const people = [
     photoLink: "/books/book-001/393/",
     parents: ["jpw_sr", "amy"],
     spouse: "ann_knight",
-    x: 380, y: ROW.gen_2, tilt: 1,
+    x: 425, y: ROW.gen_2, tilt: 1,
   },
   {
     id: "ann_knight",
@@ -597,7 +583,7 @@ const people = [
     dates: "c. 1918–2010",
     note: "later Mrs. Morton E. Lord",
     spouse: "bo",
-    x: 560, y: ROW.gen_2, tilt: -1,
+    x: 605, y: ROW.gen_2, tilt: -1,
   },
   {
     id: "dee",
@@ -608,7 +594,7 @@ const people = [
     photoLink: "/books/book-001/393/",
     parents: ["jpw_sr", "amy"],
     spouse: "robert_corbell",
-    x: 810, y: ROW.gen_2, tilt: -1.5,
+    x: 855, y: ROW.gen_2, tilt: -1.5,
   },
   {
     id: "robert_corbell",
@@ -616,7 +602,7 @@ const people = [
     dates: "d. 1960",
     note: "82nd Airborne battalion surgeon",
     spouse: "dee",
-    x: 990, y: ROW.gen_2, tilt: 2,
+    x: 1035, y: ROW.gen_2, tilt: 2,
   },
   {
     id: "mary_ann",
@@ -627,7 +613,7 @@ const people = [
     photoLink: "/books/book-001/393/",
     parents: ["jpw_sr", "amy"],
     spouse: "oswald",
-    x: 1240, y: ROW.gen_2, tilt: 1,
+    x: 1285, y: ROW.gen_2, tilt: 1,
   },
   {
     id: "oswald",
@@ -638,7 +624,7 @@ const people = [
     photo: "/books/book-002/images/portrait/181-oswald.jpg",
     photoLink: "/books/book-002/181/",
     spouse: "mary_ann",
-    x: 1420, y: ROW.gen_2, tilt: -2,
+    x: 1465, y: ROW.gen_2, tilt: -2,
   },
 ];
 
