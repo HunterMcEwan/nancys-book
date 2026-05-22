@@ -13,7 +13,7 @@ module.exports = {
   //   <originalsUrl>/book-NNN/NNN.jpg
   // Leave empty to fall back to the local web-optimized image for the
   // "Open full size" link. Set after creating the R2 bucket.
-  originalsUrl: "https://pub-ef26659b098148f894678f70373ed404.r2.dev",
+  originalsUrl: "https://originals.fitzsimons-scrapbook.com",
   // Used in the footer
   attribution: "Compiled and transcribed by the family.",
   buildYear: new Date().getFullYear(),
