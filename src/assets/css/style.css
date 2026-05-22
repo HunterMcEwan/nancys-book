@@ -961,14 +961,12 @@ li { margin-bottom: var(--space-1); }
   stroke: var(--color-accent);
 }
 
-/* FamilySearch cross-link badge — a small green roundel tucked into a
-   card corner, linking to the person's FamilySearch profile. Shown only
-   for people given an `fsId` in familyTree.js, and a separate link from
-   the portrait, which still opens the source album page. */
+/* FamilySearch cross-link badge — a small green roundel set as a
+   postscript beneath a person's caption, linking to their FamilySearch
+   profile. Shown only for people given an `fsId` in familyTree.js, and
+   a separate link from the portrait, which opens the source album page. */
 .ft-fs-badge__disc {
   fill: #3f6b4a;
-  stroke: #f6efe1;
-  stroke-width: 2;
   transition: fill 0.15s ease;
 }
 .ft-fs-badge__glyph {
