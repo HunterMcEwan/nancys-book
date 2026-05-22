@@ -8,6 +8,12 @@ permalink: /
   <h1>The FitzSimons Family</h1>
 </section>
 
+{% if familyNote %}
+<section class="home-note">
+{{ familyNote | markdown | safe }}
+</section>
+{% endif %}
+
 <article class="home-summary">
 
 <p class="home-summary__lede">

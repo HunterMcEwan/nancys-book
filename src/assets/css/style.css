@@ -14,6 +14,9 @@
   --color-accent: #8b3a1f;
   --color-accent-soft: #b8643d;
   --color-link: #6b2818;
+  /* Background of the personal family-note panel on the home page —
+     change this one value to recolor that panel. */
+  --color-note-bg: #f0e7d6;
 
   /* Typography */
   --font-serif: 'EB Garamond', 'Iowan Old Style', Georgia, serif;
@@ -563,6 +566,35 @@ li { margin-bottom: var(--space-1); }
 }
 .home-summary__readmore:hover {
   color: var(--color-link) !important;
+}
+
+/* ─── Home page: personal family note ───────────────────────── */
+/* A highlighted panel near the top of the home page carrying a
+   personal note from the family. Its text is hand-written in
+   src/_data/family-note.md; the panel is hidden when that file is
+   empty. Styled like the rest of the page except for its own
+   background (--color-note-bg) and an accent left border. */
+.home-note {
+  max-width: var(--measure-prose);
+  margin: var(--space-4) auto 0;
+  padding: var(--space-4) var(--space-4) var(--space-3);
+  background: var(--color-note-bg);
+  border: 1px solid var(--color-paper-rule);
+  border-left: 4px solid var(--color-accent);
+}
+.home-note > :first-child { margin-top: 0; }
+.home-note > :last-child { margin-bottom: 0; }
+.home-note h2,
+.home-note h3 {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 500;
+  color: var(--color-ink);
+  margin: 0 0 var(--space-2);
+}
+.home-note p {
+  color: var(--color-ink-soft);
+  line-height: 1.65;
 }
 
 /* ─── Index pages (Books, People, Places) ───────────────────── */

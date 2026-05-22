@@ -19,6 +19,10 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/books/**/images/**");
   eleventyConfig.addPassthroughCopy("src/assets");
 
+  // The home-page family note is plain Markdown loaded by a data shim;
+  // watch it so local edits trigger a rebuild.
+  eleventyConfig.addWatchTarget("src/_data/family-note.md");
+
   // ─── Collections ───────────────────────────────────────────────────
   // All transcribed pages, sorted by book then page number
   eleventyConfig.addCollection("allPages", (collection) => {
