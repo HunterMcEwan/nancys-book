@@ -104,7 +104,7 @@ PORTRAITS = [
 
     # Christopher FitzSimons 5th (b. 1892) — small oval boy portrait
     # in middle-centre of book-001/p304.
-    (1, 304, "christopher_5th",      785,  820, 200, 260),
+    (1, 304, "christopher_5th",      910,  747, 200, 246),
     # Nathalie Heyward (m. Christopher 5th) — profile head-and-shoulders,
     # middle-right of p304.
     (1, 304, "nathalie_heyward",    1260,  460, 220, 300),
@@ -119,8 +119,8 @@ PORTRAITS = [
     # World War I" — much more recognizable than the c. 1910s civilian
     # oval on p487. Card uses the p470 uniform portrait.
     (1, 470, "sam_aviator_fs",        40,   30, 280, 345),
-    (1, 487, "marguerite_fs",        610,  980, 220, 320),
-    (1, 487, "reginald_fs",          970, 1240, 220, 260),
+    (1, 487, "marguerite_fs",        830, 1175, 240, 296),
+    (1, 487, "reginald_fs",         1145, 1215, 200, 246),
 
     # Seaman + Henrietta's only child Christopher (b. 1888, d. Waycross
     # GA 1898 in his 11th year). Cabinet portrait in dark mat, lower
@@ -144,6 +144,22 @@ PORTRAITS = [
     (1, 339, "theodore_barker_fs",   500,  808, 280, 344),
     (1, 339, "mary_annie_fs",        910,  730, 300, 369),
     (1, 339, "sgfs_jr",             1360,  798, 280, 344),
+
+    # Spouses and cousins located on a second research pass — people
+    # who had been rendered as name-plates but do have a photograph
+    # somewhere in the album.
+    # Sabina McCrady & Theodora Lynch FitzSimons — the Theodore Stoney
+    # FitzSimons family page, book-001/p469.
+    (1, 469, "sabina_mccrady",      1060,   75, 220, 271),
+    (1, 469, "theodora_lynch_fs",   1180,  955, 220, 271),
+    # Susan Lockwood — Gaillie FitzSimons family page, book-001/p553.
+    (1, 553, "susan_lockwood",      1410,   50, 240, 296),
+    # Mary Hadlock — book-001/p366 (SGFS Jr. wedding page).
+    (1, 366, "mary_hadlock",         350,    5, 280, 345),
+    # Susan Milliken FitzSimons — book-001/p311 (Kit family page).
+    (1, 311, "susan_milliken_allison", 230, 925, 220, 271),
+    # Annie Cain — oval bust portrait, top-right of book-001/p487.
+    (1, 487, "annie_cain",          1340,   58, 280, 345),
 ]
 
 
