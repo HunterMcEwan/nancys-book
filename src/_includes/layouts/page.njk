@@ -25,24 +25,32 @@ layout: layouts/base.njk
   </header>
 
   {# ─── Image ────────────────────────────────────────────────── #}
+  {# The 4000px archival originals are served from Cloudflare R2 for
+     Books 1–3. Book 4 (supplemental documents) has no separate scan,
+     so it shows the web image alone, with no "open full size" link. #}
   {% set webSrc = "/books/book-" ~ (book | padPage) ~ "/images/web/" ~ image %}
-  {% if site.originalsUrl %}
+  {% set hasOriginal = site.originalsUrl and book != 4 %}
+  {% if hasOriginal %}
     {% set fullSrc = site.originalsUrl ~ "/book-" ~ (book | padPage) ~ "/" ~ image %}
-  {% else %}
-    {% set fullSrc = webSrc %}
   {% endif %}
   <figure class="page-image">
-    <a href="{{ fullSrc }}"
-       target="_blank"
-       rel="noopener"
-       aria-label="View full-size image in new tab">
+    {% if hasOriginal %}
+      <a href="{{ fullSrc }}"
+         target="_blank"
+         rel="noopener"
+         aria-label="View full-size image in new tab">
+        <img src="{{ webSrc }}"
+             alt="Scanned page {{ pageNumber }} of Book {{ book }}"
+             loading="eager" />
+      </a>
+    {% else %}
       <img src="{{ webSrc }}"
            alt="Scanned page {{ pageNumber }} of Book {{ book }}"
            loading="eager" />
-    </a>
+    {% endif %}
     <figcaption>
       Scan of original.
-      <a href="{{ fullSrc }}" target="_blank" rel="noopener">Open full size →</a>
+      {% if hasOriginal %}<a href="{{ fullSrc }}" target="_blank" rel="noopener">Open full size →</a>{% endif %}
     </figcaption>
   </figure>
 
