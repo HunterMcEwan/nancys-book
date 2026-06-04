@@ -1,7 +1,7 @@
 ---
 slug: puck-corbell-1953
 title: "The Puck Corbell letters, 1952–53"
-summary: "Through the winter of 1952–53, letters from New York reported on the treatment of eight-year-old Robert 'Puck' Corbell at Memorial Hospital for osteosarcoma. The archive collects more than a dozen of them — the most affecting cluster in the album."
+summary: "Through the winter of 1952–53, letters from New York reported on the treatment of nine-year-old Robert 'Puck' Corbell at Memorial Hospital for osteosarcoma. The archive collects more than a dozen of them — the most affecting cluster in the album."
 date: 2026-05-16
 order: 7
 ---

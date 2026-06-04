@@ -12,11 +12,13 @@
 #   .\scripts\rebuild-master-index.ps1
 # -----------------------------------------------------------------
 
+param([string]$OutPath)
+
 $ErrorActionPreference = "Stop"
 
 $root = Split-Path $PSScriptRoot -Parent
 $pagesGlob = Join-Path $root "src\books\*\pages\*.md"
-$csvPath  = Join-Path $root "data\master-index.csv"
+$csvPath  = if ($OutPath) { $OutPath } else { Join-Path $root "data\master-index.csv" }
 
 function ParseFrontmatter([string]$text) {
   if ($text -notmatch '(?s)^---\r?\n(.*?)\r?\n---') { return $null }
@@ -49,6 +51,31 @@ function GetList([string]$fm, [string]$key) {
   return ($items -join '; ')
 }
 
+# Extract a value that may be a YAML block scalar (e.g. `notes: |`) and flatten
+# it to a single line, matching the existing CSV convention (paragraphs joined
+# by single spaces). Falls back to an inline scalar if no block indicator.
+function GetBlock([string]$fm, [string]$key) {
+  $lines = $fm -split "`r?`n"
+  $i = 0
+  while ($i -lt $lines.Count -and $lines[$i] -notmatch "^${key}:\s*(.*)$") { $i++ }
+  if ($i -ge $lines.Count) { return "" }
+  $inline = ($lines[$i] -replace "^${key}:\s*", "").Trim()
+  if ($inline -and $inline -notmatch '^[|>][+-]?$') {
+    if ($inline.StartsWith('"') -and $inline.EndsWith('"')) { $inline = $inline.Substring(1, $inline.Length - 2) }
+    return $inline
+  }
+  # Block scalar: gather following indented (or blank) lines until a dedent.
+  $i++
+  $collected = @()
+  while ($i -lt $lines.Count) {
+    $line = $lines[$i]
+    if ($line -match '^\s*$') { $collected += ''; $i++; continue }
+    if ($line -match '^\s+\S') { $collected += $line.Trim(); $i++; continue }
+    break
+  }
+  return ((($collected -join ' ') -replace '\s+', ' ').Trim())
+}
+
 function CsvEscape([string]$v) {
   if (-not $v) { return "" }
   if ($v -match '[,"\n\r]') {
@@ -63,6 +90,7 @@ $prefixForBook = @{
   1 = "Album_Memories_01_"
   2 = "Family_book_"
   3 = "Photo_Memories_01_"
+  4 = ""   # Appendix & Supporting Documents: transcribed from external records, no source scan
 }
 
 $files = Get-ChildItem -Path $pagesGlob -File | Sort-Object @{
@@ -92,25 +120,33 @@ foreach ($file in $files) {
   $pagePadded = $page.PadLeft(3, '0')
 
   $date  = GetScalar $fm 'date_range'
-  $note  = GetScalar $fm 'notes'
+  $note  = GetBlock  $fm 'notes'
   $trans = if ((GetScalar $fm 'transcribed') -eq 'true') { 'Y' } else { 'N' }
 
   $people = GetList $fm 'people'
   $places = GetList $fm 'places'
   $types  = GetList $fm 'content_types'
 
-  $prefix = $prefixForBook[$bookNum]
-  if (-not $prefix) { $prefix = "unknown_book${bookNum}_" }
-  $filename = "$prefix${pagePadded}.JPG"
+  if ($bookNum -eq 4) {
+    # Appendix documents are transcribed from external records (probate books,
+    # FamilySearch, etc.) and have no single source scan.
+    $filename  = ""
+    $imageType = "document"
+  } else {
+    $prefix = $prefixForBook[$bookNum]
+    if (-not $prefix) { $prefix = "unknown_book${bookNum}_" }
+    $filename  = "$prefix${pagePadded}.JPG"
+    $imageType = "scrapbook page"
+  }
 
   $bookPadded = $bookNum.ToString('000')
   $transFile = "src/books/book-${bookPadded}/pages/${pagePadded}.md"
 
   $row = @(
-    $filename,
+    (CsvEscape $filename),
     $bookNum,
     $page,
-    "scrapbook page",
+    $imageType,
     (CsvEscape $date),
     (CsvEscape $people),
     (CsvEscape $places),
