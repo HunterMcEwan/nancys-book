@@ -2,264 +2,191 @@
 layout: layouts/base.njk
 title: Family Tree
 permalink: /family-tree/
+extraStylesheet: /assets/css/family-tree.css
 ---
 
-{# A small badge linking a person to their FamilySearch profile, set
-   centred as a postscript beneath the caption. Emitted only when the
-   person has an `fsId`; it is a link in its own right, distinct from
-   the portrait link to the source album page. #}
-{% macro fsBadge(fsId, cy) %}
-  <a href="https://www.familysearch.org/tree/person/details/{{ fsId }}"
-     class="ft-fs-badge"
-     target="_blank" rel="noopener"
-     aria-label="View this person on FamilySearch (opens in a new tab)">
-    <title>View on FamilySearch</title>
-    <circle class="ft-fs-badge__disc" cx="0" cy="{{ cy }}" r="8"/>
-    <g class="ft-fs-badge__glyph" transform="translate(0, {{ cy }})">
-      <path d="M 0 -5 L 4.3 3.2 L -4.3 3.2 Z"/>
-      <rect x="-1" y="2.8" width="2" height="2.6"/>
-    </g>
-  </a>
-{% endmacro %}
+<section class="ft-page" id="ft-app" data-view="auto">
 
-<section class="family-tree-page">
+  <header class="ft-header">
+    <p class="ft-header__eyebrow">Genealogical Archive · Seven Generations</p>
+    <h1 class="ft-header__title">The FitzSimons – Walker Family</h1>
+    <p class="ft-header__lede">
+      Centred on album compiler <strong>Amy Ann Perry FitzSimons</strong> (1888–1973), tracing the FitzSimons line from
+      <strong>Christopher the emigrant</strong> (1762–1825) of Dundalk, Ireland, alongside the Hampton, Georgia, Redcliffe Hammond,
+      Vaux, Ford, and Charleston cousin branches. All <strong>{{ familyTree.stats.photoCount }} original scrapbook portraits</strong>
+      link directly to the album pages where they were pasted.
+    </p>
+    <div class="ft-header__stats" aria-label="Archive summary">
+      <span class="ft-stat"><strong>{{ familyTree.stats.totalPeople }}</strong> documented relatives</span>
+      <span class="ft-stat__dot" aria-hidden="true">·</span>
+      <span class="ft-stat"><strong>{{ familyTree.stats.photoCount }}</strong> scrapbook portraits</span>
+      <span class="ft-stat__dot" aria-hidden="true">·</span>
+      <span class="ft-stat"><strong>{{ familyTree.stats.fsLinkedCount }}</strong> FamilySearch records</span>
+      <span class="ft-stat__dot" aria-hidden="true">·</span>
+      <span class="ft-stat"><strong>{{ familyTree.stats.generationCount }}</strong> generations</span>
+    </div>
+  </header>
 
-<header class="family-tree-page__header">
-  <p class="family-tree-page__eyebrow">A hand-laid genealogical map</p>
-  <h1>The FitzSimons – Walker family</h1>
-  <p class="family-tree-page__lede">
-    A scrapbook-style family tree centred on the compiler, <strong>Amy Ann Perry FitzSimons</strong> (1888–1973). Each portrait links back to the album page on which it was originally pasted. The FitzSimons line is traced six generations, from <strong>Christopher the emigrant</strong> (1762–1825) of Dundalk, Ireland, down through Amy to her grandchildren — with Amy's siblings and her first cousins on the FitzSimons side branching out at her own row.
-  </p>
-  <p class="family-tree-page__hint">
-    Drag to pan; scroll, pinch, or use the <span class="family-tree-page__hint-key">+ / − / ⌂</span> controls to zoom. Click any portrait to open the album page where the photograph was pasted.
-  </p>
-</header>
+  {# ── Controls bar (Search, View Switch, Filters) ─────────────────── #}
+  <div class="ft-controls" role="region" aria-label="Family tree controls">
+    <div class="ft-controls__top">
+      <div class="ft-search" role="search">
+        <label class="ft-sr-only" for="ft-search-input">Search family members</label>
+        <span class="ft-search__icon" aria-hidden="true">
+          <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="8.8" cy="8.8" r="5.8"/>
+            <path d="M13.2 13.2L17.2 17.2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <input
+          id="ft-search-input"
+          class="ft-search__input"
+          type="text"
+          role="searchbox"
+          autocomplete="off"
+          placeholder="Search {{ familyTree.stats.totalPeople }} relatives by name, nickname, or place…"
+          aria-controls="ft-search-results"
+          aria-expanded="false"
+        />
+        <button id="ft-search-clear" class="ft-search__clear" type="button" aria-label="Clear search" hidden>&times;</button>
+        <div id="ft-search-results" class="ft-search__dropdown" role="listbox" hidden></div>
+      </div>
 
-<div class="family-tree-page__canvas">
-<svg id="family-tree-svg"
-     class="family-tree-svg"
-     xmlns="http://www.w3.org/2000/svg"
-     viewBox="0 0 {{ familyTree.viewW }} {{ familyTree.viewH }}"
-     role="img"
-     aria-label="Family tree centred on Amy Ann Perry FitzSimons">
+      <div class="ft-controls__actions">
+        <button id="ft-photo-toggle" class="ft-btn ft-btn--toggle" type="button" aria-pressed="false" title="Highlight or filter to people with scrapbook portraits">
+          <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <rect x="2.5" y="4" width="15" height="12" rx="1.5"/>
+            <circle cx="7.5" cy="8.5" r="1.5"/>
+            <path d="M3.5 14.5l4-3.5 2.5 2.2 3.2-3 3.3 4.3"/>
+          </svg>
+          <span>Portraits ({{ familyTree.stats.photoCount }})</span>
+        </button>
 
-  <defs>
-    <radialGradient id="ft-paper-vignette" cx="50%" cy="50%" r="75%">
-      <stop offset="0%"   stop-color="#f6efe1" stop-opacity="0"/>
-      <stop offset="100%" stop-color="#cdbf99" stop-opacity="0.18"/>
-    </radialGradient>
+        <div class="ft-view-switch" role="tablist" aria-label="Tree display mode">
+          <button id="ft-mode-canvas" class="ft-view-switch__btn" type="button" role="tab" aria-selected="true" data-mode="canvas">
+            <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+              <rect x="7.5" y="2.5" width="5" height="3.5" rx="0.8"/>
+              <rect x="2" y="13.5" width="5" height="3.5" rx="0.8"/>
+              <rect x="13" y="13.5" width="5" height="3.5" rx="0.8"/>
+              <path d="M10 6v3.5M4.5 13.5V9.5h11v4"/>
+            </svg>
+            <span>Tree Chart</span>
+          </button>
+          <button id="ft-mode-explorer" class="ft-view-switch__btn" type="button" role="tab" aria-selected="false" data-mode="explorer">
+            <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+              <rect x="2.5" y="3" width="15" height="3.5" rx="0.8"/>
+              <rect x="2.5" y="8.5" width="15" height="3.5" rx="0.8"/>
+              <rect x="2.5" y="14" width="15" height="3.5" rx="0.8"/>
+            </svg>
+            <span>Explorer</span>
+          </button>
+        </div>
+      </div>
+    </div>
 
-    <filter id="ft-card-shadow" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur in="SourceAlpha" stdDeviation="3"/>
-      <feOffset dx="2" dy="3" result="offsetblur"/>
-      <feComponentTransfer><feFuncA type="linear" slope="0.35"/></feComponentTransfer>
-      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-  </defs>
+    <div class="ft-controls__branches">
+      <div class="ft-pills" id="ft-branch-pills" role="group" aria-label="Filter by family branch">
+        {% for b in familyTree.branches %}
+          <button
+            type="button"
+            class="ft-pill{% if b.id == 'core' %} is-active{% endif %}"
+            data-branch="{{ b.id }}"
+            aria-pressed="{% if b.id == 'core' %}true{% else %}false{% endif %}"
+            title="{{ b.description }}"
+          >
+            {{ b.label }}
+          </button>
+        {% endfor %}
+      </div>
+      <p class="ft-status-line" id="ft-status-line" aria-live="polite"></p>
+    </div>
+  </div>
 
-  <rect x="0" y="0" width="{{ familyTree.viewW }}" height="{{ familyTree.viewH }}" fill="#f6efe1"/>
-  <rect x="0" y="0" width="{{ familyTree.viewW }}" height="{{ familyTree.viewH }}" fill="url(#ft-paper-vignette)"/>
+  {# ── Main workspace: Interactive Canvas + Mobile/List Explorer ───── #}
+  <div class="ft-workspace">
 
-  <g class="ft-lines">
-    {% for line in familyTree.lines %}
-      {% if line.type == "marriage" %}
-        <line class="ft-line-marriage"
-              x1="{{ line.x1 }}" y1="{{ line.y1 }}"
-              x2="{{ line.x2 }}" y2="{{ line.y2 }}"/>
-      {% elif line.type == "descent" %}
-        {% set cpX = (line.midX + line.childX) / 2 %}
-        {% set cpY = (line.midY + line.childY) / 2 + 60 %}
-        <path class="ft-line-descent"
-              d="M {{ line.midX }} {{ line.midY }} Q {{ cpX }} {{ cpY }} {{ line.childX }} {{ line.childY }}"
-              fill="none"/>
-      {% endif %}
-    {% endfor %}
-  </g>
+    {# Desktop / Pan-Zoom Interactive SVG Canvas #}
+    <div class="ft-canvas-shell" id="ft-canvas-shell">
+      <div class="ft-canvas-toolbar" aria-label="Chart navigation controls">
+        <div class="ft-toolbar-group">
+          <button type="button" class="ft-tool-btn" id="ft-zoom-in" title="Zoom in (+)" aria-label="Zoom in">+</button>
+          <button type="button" class="ft-tool-btn" id="ft-zoom-out" title="Zoom out (−)" aria-label="Zoom out">&minus;</button>
+          <button type="button" class="ft-tool-btn ft-tool-btn--text" id="ft-zoom-fit" title="Fit entire tree in view">Fit</button>
+          <button type="button" class="ft-tool-btn ft-tool-btn--text" id="ft-focus-amy" title="Center on album compiler Amy FitzSimons">Amy</button>
+        </div>
+        <div class="ft-toolbar-group">
+          <button type="button" class="ft-tool-btn ft-tool-btn--text" id="ft-expand-all" title="Expand every collateral branch">Expand All</button>
+          <button type="button" class="ft-tool-btn ft-tool-btn--text" id="ft-collapse-collaterals" title="Return to Scrapbook Core view">Core Only</button>
+        </div>
+      </div>
 
-  {% for p in familyTree.people %}
-    <g class="ft-person" transform="translate({{ p.x }}, {{ p.y }}) rotate({{ p.tilt or 0 }})">
-      {% if p.hasPhoto %}
-        {# Full pasted-photo card, with the caption set below it. #}
-        <a href="{{ p.photoLink }}" aria-label="Source page for {{ p.name }}">
-          <g filter="url(#ft-card-shadow)">
-            <rect class="ft-card-backing" x="-84" y="-100" width="168" height="200"/>
-            <image x="-70" y="-86" width="140" height="172"
-                   href="{{ p.photo }}"
-                   preserveAspectRatio="xMidYMid slice"/>
-            <rect class="ft-photo-border" x="-70" y="-86" width="140" height="172"/>
+      <div class="ft-canvas-stage" id="ft-canvas-stage" tabindex="0" aria-label="Interactive FitzSimons family tree canvas. Drag to pan, scroll to zoom, click any person for details.">
+        <svg id="ft-svg" class="ft-svg" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <filter id="ft-shadow" x="-15%" y="-15%" width="130%" height="135%">
+              <feDropShadow dx="1.5" dy="2.5" stdDeviation="2.5" flood-color="#1f1a14" flood-opacity="0.18"/>
+            </filter>
+            <filter id="ft-shadow-active" x="-20%" y="-20%" width="140%" height="145%">
+              <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#8b3a1f" flood-opacity="0.34"/>
+            </filter>
+          </defs>
+          <g id="ft-viewport">
+            <g id="ft-layer-bands"></g>
+            <g id="ft-layer-lines"></g>
+            <g id="ft-layer-nodes"></g>
+            <g id="ft-layer-badges"></g>
           </g>
-        </a>
-        <text class="ft-name" x="0" y="120" text-anchor="middle">{{ p.name }}</text>
-        {% set captionY = 138 %}
-        {% if p.nickname %}
-          <text class="ft-nickname" x="0" y="{{ captionY }}" text-anchor="middle">&ldquo;{{ p.nickname }}&rdquo;</text>
-          {% set captionY = captionY + 16 %}
-        {% endif %}
-        {% if p.dates %}
-          <text class="ft-dates" x="0" y="{{ captionY }}" text-anchor="middle">{{ p.dates }}</text>
-          {% set captionY = captionY + 16 %}
-        {% endif %}
-        {% if p.note %}
-          <text class="ft-note" x="0" y="{{ captionY }}" text-anchor="middle">{{ p.note }}</text>
-          {% set captionY = captionY + 16 %}
-        {% endif %}
-        {% if p.fsId %}{{ fsBadge(p.fsId, captionY + 2) }}{% endif %}
-      {% else %}
-        {# Compact name-plate for people with no photograph: name,
-           nickname, and dates set inside the plaque; note below it. #}
-        {% set lineCount = 1 %}
-        {% if p.nickname %}{% set lineCount = lineCount + 1 %}{% endif %}
-        {% if p.dates %}{% set lineCount = lineCount + 1 %}{% endif %}
-        <g filter="url(#ft-card-shadow)">
-          <rect class="ft-nameplate" x="-84" y="-36" width="168" height="72" rx="7"/>
-        </g>
-        {% set plateY = 4 - (lineCount - 1) * 8 %}
-        <text class="ft-name" x="0" y="{{ plateY }}" text-anchor="middle">{{ p.name }}</text>
-        {% if p.nickname %}
-          {% set plateY = plateY + 16 %}
-          <text class="ft-nickname" x="0" y="{{ plateY }}" text-anchor="middle">&ldquo;{{ p.nickname }}&rdquo;</text>
-        {% endif %}
-        {% if p.dates %}
-          {% set plateY = plateY + 16 %}
-          <text class="ft-dates" x="0" y="{{ plateY }}" text-anchor="middle">{{ p.dates }}</text>
-        {% endif %}
-        {% if p.note %}
-          <text class="ft-note" x="0" y="50" text-anchor="middle">{{ p.note }}</text>
-        {% endif %}
-        {% if p.fsId %}
-          {% set fsBadgeY = 66 if p.note else 50 %}
-          {{ fsBadge(p.fsId, fsBadgeY) }}
-        {% endif %}
-      {% endif %}
-    </g>
-  {% endfor %}
+        </svg>
+      </div>
 
-  <g class="ft-canvas-title" transform="translate(60, 70)">
-    <text class="ft-canvas-title__heading">Amy's people</text>
-    <text class="ft-canvas-title__sub" y="22">Six generations of the Walker, FitzSimons, Perry, Pritchard, Hampton, and Hammond families</text>
-  </g>
-</svg>
-</div>
+      <div class="ft-canvas-legend" aria-hidden="true">
+        <span class="ft-legend-item"><span class="ft-legend-swatch ft-legend-swatch--photo"></span> Scrapbook portrait</span>
+        <span class="ft-legend-item"><span class="ft-legend-swatch ft-legend-swatch--fs"></span> FamilySearch ID</span>
+        <span class="ft-legend-item"><span class="ft-legend-swatch ft-legend-swatch--expand">+N</span> Click to unfold branch</span>
+        <span class="ft-legend-hint">Drag to pan · Scroll to zoom · Click any card for dossier</span>
+      </div>
+    </div>
+
+    {# Touch-Friendly Generational / Branch Explorer (Default on Mobile) #}
+    <div class="ft-explorer" id="ft-explorer" hidden></div>
+
+  </div>
+
+  {# ── Person Detail Dossier (Desktop Slide-Over / Mobile Bottom Sheet) #}
+  <div class="ft-drawer-backdrop" id="ft-drawer-backdrop" hidden></div>
+  <aside
+    class="ft-drawer"
+    id="ft-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="ft-drawer-name"
+    aria-hidden="true"
+  >
+    <div class="ft-drawer__grabber" aria-hidden="true"></div>
+    <div class="ft-drawer__header">
+      <p class="ft-drawer__eyebrow" id="ft-drawer-eyebrow"></p>
+      <button type="button" class="ft-drawer__close" id="ft-drawer-close" aria-label="Close details">&times;</button>
+    </div>
+    <div class="ft-drawer__body" id="ft-drawer-body"></div>
+  </aside>
 
 </section>
 
-<script src="https://cdn.jsdelivr.net/npm/svg-pan-zoom@3.6.1/dist/svg-pan-zoom.min.js"></script>
-<script>
-  // svg-pan-zoom 3.6.1 does not handle two-finger pinch — its built-in
-  // touch path reads only touches[0] and treats a pinch as a single-finger
-  // pan. We replace the touch path with a Pointer Events shim that
-  // supports both one-finger pan and two-finger pinch-to-zoom on phones
-  // and tablets. Mouse events are left to the library so desktop wheel
-  // zoom + click-drag pan are unchanged.
-  var pinchTouchHandler = {
-    haltEventListeners: ["touchstart", "touchend", "touchmove", "touchleave", "touchcancel"],
-    init: function (options) {
-      var instance = options.instance;
-      var svg = options.svgElement;
-      var pointers = new Map();
-      var startDist = 0;
-      var startZoom = 1;
-      var midpoint = null;
-      var lastSingle = null;
+<noscript>
+  <section class="ft-noscript">
+    <h2>FitzSimons – Walker Family Index</h2>
+    <p>Enable JavaScript for the interactive generational chart and branch explorer. Below is the complete directory of {{ familyTree.stats.totalPeople }} confirmed-deceased relatives.</p>
+    <ul>
+      {% for p in familyTree.people %}
+        <li>
+          <strong>{{ p.name }}</strong>{% if p.nickname %} (“{{ p.nickname }}”){% endif %}{% if p.dates %} — {{ p.dates }}{% endif %}
+          {% if p.photoLink %} · <a href="{{ p.photoLink }}">Scrapbook portrait</a>{% endif %}
+          {% if p.fsId %} · <a href="https://www.familysearch.org/tree/person/details/{{ p.fsId }}" rel="noopener" target="_blank">FamilySearch ({{ p.fsId }})</a>{% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+</noscript>
 
-      svg.style.touchAction = "none";
-
-      function pairDist() {
-        var p = Array.from(pointers.values());
-        return Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y);
-      }
-      function pairMid() {
-        var p = Array.from(pointers.values());
-        var r = svg.getBoundingClientRect();
-        return { x: (p[0].x + p[1].x) / 2 - r.left, y: (p[0].y + p[1].y) / 2 - r.top };
-      }
-
-      function onPointerDown(e) {
-        if (e.pointerType === "mouse") return; // library handles mouse
-        pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-        if (pointers.size === 2) {
-          startDist = pairDist();
-          startZoom = instance.getZoom();
-          midpoint = pairMid();
-          lastSingle = null;
-        } else if (pointers.size === 1) {
-          lastSingle = { x: e.clientX, y: e.clientY };
-        }
-      }
-      function onPointerMove(e) {
-        if (e.pointerType === "mouse") return;
-        if (!pointers.has(e.pointerId)) return;
-        pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-        if (pointers.size === 2) {
-          e.preventDefault();
-          if (startDist > 0) {
-            instance.zoomAtPoint(startZoom * (pairDist() / startDist), midpoint);
-          }
-        } else if (pointers.size === 1 && lastSingle) {
-          var dx = e.clientX - lastSingle.x;
-          var dy = e.clientY - lastSingle.y;
-          instance.panBy({ x: dx, y: dy });
-          lastSingle = { x: e.clientX, y: e.clientY };
-        }
-      }
-      function onPointerUp(e) {
-        if (e.pointerType === "mouse") return;
-        pointers.delete(e.pointerId);
-        if (pointers.size < 2) startDist = 0;
-        if (pointers.size === 0) {
-          lastSingle = null;
-        } else if (pointers.size === 1) {
-          var remaining = Array.from(pointers.values())[0];
-          lastSingle = { x: remaining.x, y: remaining.y };
-        }
-      }
-      function onGestureStart(e) { e.preventDefault(); }
-
-      svg.addEventListener("pointerdown", onPointerDown);
-      svg.addEventListener("pointermove", onPointerMove);
-      svg.addEventListener("pointerup", onPointerUp);
-      svg.addEventListener("pointercancel", onPointerUp);
-      svg.addEventListener("pointerleave", onPointerUp);
-      svg.addEventListener("gesturestart", onGestureStart);
-
-      this._destroy = function () {
-        svg.removeEventListener("pointerdown", onPointerDown);
-        svg.removeEventListener("pointermove", onPointerMove);
-        svg.removeEventListener("pointerup", onPointerUp);
-        svg.removeEventListener("pointercancel", onPointerUp);
-        svg.removeEventListener("pointerleave", onPointerUp);
-        svg.removeEventListener("gesturestart", onGestureStart);
-      };
-    },
-    destroy: function () { if (this._destroy) this._destroy(); },
-  };
-
-  document.addEventListener("DOMContentLoaded", function () {
-    var svg = document.getElementById("family-tree-svg");
-    if (!svg || typeof svgPanZoom !== "function") return;
-    var panZoomInstance = svgPanZoom(svg, {
-      zoomEnabled: true,
-      controlIconsEnabled: true,
-      fit: true,
-      center: true,
-      minZoom: 0.3,
-      maxZoom: 10,
-      zoomScaleSensitivity: 0.25,
-      contain: false,
-      // Capture wheel events over the SVG so the page does not also scroll
-      // while the user is zooming the tree. The library attaches its wheel
-      // listener with {passive: false} when this flag is true, which is
-      // what modern Chrome requires for preventDefault() to take effect.
-      // Portrait <a> links still navigate — only mouse-default (text
-      // selection, page scroll) is suppressed.
-      preventMouseEventsDefault: true,
-      customEventsHandler: pinchTouchHandler,
-    });
-    // Re-fit on viewport resize so the tree stays well-framed.
-    window.addEventListener("resize", function () {
-      panZoomInstance.resize();
-      panZoomInstance.fit();
-      panZoomInstance.center();
-    });
-  });
-</script>
+<script id="ft-data" type="application/json">{{ familyTree.jsonData | safe }}</script>
+<script src="/assets/js/family-tree.js" defer></script>
