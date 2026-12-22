@@ -20,6 +20,7 @@
   --ft-branch-hammond: #6d3b47;
   --ft-branch-sibs: #5d5672;
   --ft-branch-amy: #7c4b2c;
+  --ft-branch-perry-walker: #3b6573;
 }
 
 .ft-sr-only {
@@ -365,16 +366,16 @@
 .ft-pills {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
+  gap: 0.34rem;
   min-width: 0;
   max-width: 100%;
 }
 
 .ft-pill {
-  padding: 0.32rem 0.72rem;
+  padding: 0.3rem 0.62rem;
   font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.04em;
+  font-size: 0.68rem;
+  letter-spacing: 0.03em;
   color: var(--color-ink-soft);
   background: var(--color-paper);
   border: 1px solid var(--color-paper-rule);
@@ -882,6 +883,7 @@
 .ft-unit-card[data-branch="hammond"] { border-left-color: var(--ft-branch-hammond); }
 .ft-unit-card[data-branch="dr_christopher_sibs"] { border-left-color: var(--ft-branch-sibs); }
 .ft-unit-card[data-branch="amy_generation"] { border-left-color: var(--ft-branch-amy); }
+.ft-unit-card[data-branch="perry_walker"] { border-left-color: var(--ft-branch-perry-walker); }
 
 .ft-unit-card.is-highlighted {
   box-shadow: 0 0 0 2px var(--color-accent), 0 8px 20px -10px rgba(139, 58, 31, 0.4);
