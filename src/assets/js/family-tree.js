@@ -21,6 +21,7 @@
     hammond: "#6d3b47",
     dr_christopher_sibs: "#5d5672",
     amy_generation: "#7c4b2c",
+    perry_walker: "#3b6573",
   };
 
   // ── Graph Indexing ───────────────────────────────────────────────────
@@ -69,7 +70,8 @@
     }
   }
 
-  // Determine bloodline (descendant of emigrant) vs spouse-in
+  // Determine FitzSimons bloodline (descendant of emigrant) vs allied lineages (Perry & Walker)
+  const ALLIED_ROOTS = ["bfd_perry", "samuel_c_walker_jr"];
   const isBloodline = new Set(["emigrant"]);
   (function markBloodline() {
     let changed = true;
@@ -85,8 +87,28 @@
     }
   })();
 
+  const isAlliedLineage = new Set(ALLIED_ROOTS.filter((id) => byId.has(id)));
+  (function markAlliedLineage() {
+    let changed = true;
+    while (changed) {
+      changed = false;
+      for (const p of DATA.people) {
+        if (isAlliedLineage.has(p.id) || isBloodline.has(p.id)) continue;
+        if (p.parents && p.parents.some((par) => isAlliedLineage.has(par))) {
+          isAlliedLineage.add(p.id);
+          changed = true;
+        }
+      }
+    }
+  })();
+
+  function isPrimaryForCurrentView(personId) {
+    if (state.branch === "perry_walker") return isAlliedLineage.has(personId);
+    return isBloodline.has(personId) || isAlliedLineage.has(personId);
+  }
+
   // Precompute ancestors set for each person
-  function getAncestors(personId) {
+  function getAncestors(personId, fitzOnly) {
     const out = new Set();
     const stack = [personId];
     while (stack.length) {
@@ -94,6 +116,7 @@
       const p = byId.get(curr);
       if (!p) continue;
       for (const par of p.parents || []) {
+        if (fitzOnly && !isBloodline.has(par) && par !== "catherine_pritchard") continue;
         if (!out.has(par)) {
           out.add(par);
           stack.push(par);
@@ -216,14 +239,32 @@
       return visible;
     }
 
+    if (state.branch === "perry_walker") {
+      for (const p of DATA.people) {
+        if (p.branch === "perry_walker") {
+          visible.add(p.id);
+          for (const sp of p.spouses) visible.add(sp);
+        }
+      }
+      // Include bridge couples Minnie Perry + Samuel Gaillard Sr., and Jamie Walker + Amy
+      for (const bridgeId of ["minnie", "jpw_sr"]) {
+        const bp = byId.get(bridgeId);
+        if (bp) {
+          visible.add(bp.id);
+          for (const sp of bp.spouses) visible.add(sp);
+        }
+      }
+      return visible;
+    }
+
     // Specific collateral branch filter: include all matching branch members,
-    // their descendants, their spouses, and their ancestor spine back to Emigrant
+    // their descendants, their spouses, and their FitzSimons ancestor spine back to Emigrant
     // so the tree is always 100% connected.
     for (const p of DATA.people) {
       if (p.branch === state.branch) {
         visible.add(p.id);
         for (const sp of p.spouses) visible.add(sp);
-        for (const anc of getAncestors(p.id)) {
+        for (const anc of getAncestors(p.id, true)) {
           visible.add(anc);
           const ancObj = byId.get(anc);
           if (ancObj) {
@@ -251,7 +292,7 @@
         const obj = byId.get(id);
         if (obj) for (const sp of obj.spouses) visible.add(sp);
       }
-      for (const anc of getAncestors("christopher_3rd")) {
+      for (const anc of getAncestors("christopher_3rd", true)) {
         visible.add(anc);
         const obj = byId.get(anc);
         if (obj) for (const sp of obj.spouses) visible.add(sp);
@@ -321,23 +362,22 @@
   const SIBLING_GAP = 28;
 
   function buildFamilyUnitTree(visible) {
-    // Build recursive unit rooted at a bloodline person
-    const visitedUnits = new Set();
+    // Build recursive unit forest rooted at visible lineage heads
+    const placedPeople = new Set();
 
     function makeUnit(bloodId) {
-      if (!visible.has(bloodId) || visitedUnits.has(bloodId)) return null;
-      visitedUnits.add(bloodId);
+      if (!visible.has(bloodId) || placedPeople.has(bloodId)) return null;
       const person = byId.get(bloodId);
       if (!person) return null;
 
-      // Collect visible spouses
+      // Collect visible spouses not yet placed in another lineage tree
       const visibleSpouses = (person.spouses || [])
         .map((sid) => byId.get(sid))
-        .filter((s) => s && visible.has(s.id));
+        .filter((s) => s && visible.has(s.id) && !placedPeople.has(s.id));
 
       // Order members inside unit cleanly:
       // - 1 spouse: [blood, spouse] (except JPW + Amy puts JPW left of Amy as in original scrapbook!)
-      // - 2 spouses (Minnie): [1st spouse (Donald Allston), blood (Minnie), 2nd spouse (John Sosnowski)]
+      // - 2 spouses (Minnie, Wade Hampton III, Edward Spann Hammond, etc.): [1st spouse, blood, 2nd spouse]
       let members;
       if (visibleSpouses.length === 0) {
         members = [person];
@@ -350,6 +390,8 @@
       } else {
         members = [visibleSpouses[0], person, ...visibleSpouses.slice(1)];
       }
+
+      for (const m of members) placedPeople.add(m.id);
 
       // Build marriage ties inside this unit
       const ties = [];
@@ -370,25 +412,33 @@
       }
 
       // Gather visible children grouped by marriage tie
+      // In Perry & Walker view, stop descending at bridge couples Minnie & Jamie so
+      // Perry and Walker remain two clean side-by-side lineage charts.
+      const skipDescent =
+        state.branch === "perry_walker" && (bloodId === "minnie" || bloodId === "jpw_sr");
       const childUnits = [];
       const seenKids = new Set();
-      for (const tie of ties) {
-        const kids = (childrenByPair.get(tie.pair) || []).filter((k) => visible.has(k.id));
-        for (const k of kids) {
-          seenKids.add(k.id);
-          const u = makeUnit(k.id);
-          if (u) {
-            u.parentTiePair = tie.pair;
-            childUnits.push(u);
+      if (!skipDescent) {
+        for (const tie of ties) {
+          const kids = (childrenByPair.get(tie.pair) || []).filter(
+            (k) => visible.has(k.id) && !placedPeople.has(k.id)
+          );
+          for (const k of kids) {
+            seenKids.add(k.id);
+            const u = makeUnit(k.id);
+            if (u) {
+              u.parentTiePair = tie.pair;
+              childUnits.push(u);
+            }
           }
         }
-      }
-      for (const k of childrenByPerson.get(bloodId) || []) {
-        if (!visible.has(k.id) || seenKids.has(k.id)) continue;
-        const u = makeUnit(k.id);
-        if (u) {
-          u.parentTiePair = ties[0] ? ties[0].pair : null;
-          childUnits.push(u);
+        for (const k of childrenByPerson.get(bloodId) || []) {
+          if (!visible.has(k.id) || seenKids.has(k.id) || placedPeople.has(k.id)) continue;
+          const u = makeUnit(k.id);
+          if (u) {
+            u.parentTiePair = ties[0] ? ties[0].pair : null;
+            childUnits.push(u);
+          }
         }
       }
 
@@ -418,8 +468,21 @@
       };
     }
 
-    const root = makeUnit("emigrant");
-    if (!root) return null;
+    const candidateRoots =
+      state.branch === "perry_walker"
+        ? ALLIED_ROOTS
+        : state.branch === "all"
+          ? ["emigrant", ...ALLIED_ROOTS]
+          : ["emigrant"];
+
+    const roots = [];
+    for (const rid of candidateRoots) {
+      if (visible.has(rid) && !placedPeople.has(rid)) {
+        const u = makeUnit(rid);
+        if (u) roots.push(u);
+      }
+    }
+    if (!roots.length) return null;
 
     // Contour-aware bottom-up layout (Reingold-Tilford per-generation packing):
     // Returns { left: Map<gen, minX>, right: Map<gen, maxX> } relative to unit center = 0.
@@ -494,9 +557,38 @@
       return { left: finalLeft, right: finalRight };
     }
 
-    const rootContour = layoutSubtree(root);
+    const rootContours = roots.map((r) => layoutSubtree(r));
+    const rootOffsets = [0];
+    const forestLeft = new Map(rootContours[0].left);
+    const forestRight = new Map(rootContours[0].right);
+
+    for (let i = 1; i < roots.length; i++) {
+      const cContour = rootContours[i];
+      let minShift = -Infinity;
+      for (const [gen, cMinX] of cContour.left.entries()) {
+        if (forestRight.has(gen)) {
+          const needed = forestRight.get(gen) + SIBLING_GAP * 2.5 - cMinX;
+          if (needed > minShift) minShift = needed;
+        }
+      }
+      if (minShift === -Infinity) {
+        const overallMax = Math.max(...Array.from(forestRight.values()));
+        const cOverallMin = Math.min(...Array.from(cContour.left.values()));
+        minShift = overallMax + SIBLING_GAP * 2.5 - cOverallMin;
+      }
+      rootOffsets.push(minShift);
+      for (const [gen, val] of cContour.left.entries()) {
+        const s = val + minShift;
+        if (!forestLeft.has(gen) || s < forestLeft.get(gen)) forestLeft.set(gen, s);
+      }
+      for (const [gen, val] of cContour.right.entries()) {
+        const s = val + minShift;
+        if (!forestRight.has(gen) || s > forestRight.get(gen)) forestRight.set(gen, s);
+      }
+    }
+
     let globalMinRelX = Infinity;
-    for (const v of rootContour.left.values()) {
+    for (const v of forestLeft.values()) {
       if (v < globalMinRelX) globalMinRelX = v;
     }
 
@@ -510,7 +602,7 @@
       }
       for (const c of u.childUnits) scanGens(c);
     }
-    scanGens(root);
+    for (const r of roots) scanGens(r);
 
     // Compute clean dynamic Y centre-lines for each generation
     const sortedGens = Array.from(genPresent).sort((a, b) => a - b);
@@ -591,6 +683,7 @@
           if (!byTie.has(key)) byTie.set(key, []);
           byTie.get(key).push(c);
         }
+        let tieGroupIdx = 0;
         for (const [key, kids] of byTie.entries()) {
           const anchor = tieMid.get(key) || {
             midX: bloodPos.x,
@@ -598,7 +691,11 @@
             bottomMax: y + bloodPos.h / 2,
           };
           const childTopMin = Math.min(...kids.map((k) => k.anchorTopY));
-          const busY = anchor.bottomMax + Math.max(28, (childTopMin - anchor.bottomMax) * 0.52);
+          const busY =
+            anchor.bottomMax +
+            Math.max(28, (childTopMin - anchor.bottomMax) * 0.5) +
+            tieGroupIdx * 7;
+          tieGroupIdx += 1;
           descentGroups.push({
             parentX: anchor.midX,
             parentY: anchor.y,
@@ -612,7 +709,7 @@
       // Emit interactive +N / − expand badge in Core mode
       if (state.branch === "core" && (u.hiddenCount > 0 || u.isExpandedInCore)) {
         const firstTie = u.ties[0] ? tieMid.get(u.ties[0].pair) : null;
-        const bx = firstTie ? firstTie.midX : bloodPos.x;
+        const bx = u.ties.length === 1 && firstTie ? firstTie.midX : bloodPos.x;
         const by = (firstTie ? firstTie.bottomMax : y + bloodPos.h / 2) + 18;
         badges.push({
           parentId: u.id,
@@ -628,7 +725,9 @@
       }
     }
 
-    place(root, 200 - globalMinRelX);
+    for (let i = 0; i < roots.length; i++) {
+      place(roots[i], 240 - globalMinRelX + rootOffsets[i]);
+    }
 
     // Compute overall bounding box
     let minX = Infinity,
@@ -653,7 +752,7 @@
       genBand,
       sortedGens,
       bounds: {
-        minX: minX - 180,
+        minX: minX - 240,
         minY: minY - 60,
         maxX: maxX + 80,
         maxY: maxY + 80,
@@ -1287,17 +1386,23 @@
       body.className = "ft-gen-body";
       if (isCollapsed) body.hidden = true;
 
-      // Build family units within this generation (pair bloodline person + visible spouses)
+      // Build family units within this generation (pair primary lineage person + visible spouses)
       const placed = new Set();
       const units = [];
       for (const p of genPeople) {
         if (placed.has(p.id)) continue;
-        // Prefer starting a couple unit from the bloodline partner if present in genPeople
-        if (!isBloodline.has(p.id)) {
-          const bloodSpouse = (p.spouses || []).find(
+        // Prefer starting a couple unit from the primary lineage partner for this view
+        if (!isPrimaryForCurrentView(p.id)) {
+          const primarySpouse = (p.spouses || []).find(
+            (sid) => isPrimaryForCurrentView(sid) && genPeople.some((gp) => gp.id === sid)
+          );
+          if (primarySpouse && !placed.has(primarySpouse)) continue;
+        } else if (state.branch !== "perry_walker" && !isBloodline.has(p.id)) {
+          // Outside Perry & Walker mode, keep FitzSimons bloodline spouse as unit primary (e.g. Amy over Jamie)
+          const fitzSpouse = (p.spouses || []).find(
             (sid) => isBloodline.has(sid) && genPeople.some((gp) => gp.id === sid)
           );
-          if (bloodSpouse && !placed.has(bloodSpouse)) continue;
+          if (fitzSpouse && !placed.has(fitzSpouse)) continue;
         }
         placed.add(p.id);
         const members = [p];
@@ -1641,20 +1746,26 @@
     let visible = computeVisibleSet();
     if (!visible.has(id)) {
       if (state.branch === "core") {
-        // Expand every ancestor of this person in Core mode
-        for (const anc of getAncestors(id)) {
+        // Expand every FitzSimons ancestor of this person in Core mode
+        for (const anc of getAncestors(id, true)) {
           if (isBloodline.has(anc)) state.expandedParents.add(anc);
         }
-        // Also if person is a spouse of a non-core descendant, expand that spouse's ancestors
+        // Also if person is a spouse of a non-core FitzSimons descendant, expand that spouse's ancestors
         for (const sp of p.spouses || []) {
-          for (const anc of getAncestors(sp)) {
+          for (const anc of getAncestors(sp, true)) {
             if (isBloodline.has(anc)) state.expandedParents.add(anc);
           }
         }
         visible = computeVisibleSet();
       }
+      if (!visible.has(id) && p.branch && p.branch !== "core") {
+        // Switch cleanly to this person's dedicated branch view (e.g. Perry & Walker, Hampton, Hammond)
+        state.branch = p.branch;
+        syncBranchPills();
+        visible = computeVisibleSet();
+      }
       if (!visible.has(id)) {
-        // Switch cleanly to All Branches if filtered out by another branch pill
+        // Fallback to All Branches if still filtered out
         state.branch = "all";
         syncBranchPills();
         visible = computeVisibleSet();
@@ -1682,6 +1793,9 @@
     if (state.branch !== "core") return;
     if (state.expandedParents.has(parentId)) {
       state.expandedParents.delete(parentId);
+      for (const desc of getDescendants(parentId)) {
+        state.expandedParents.delete(desc);
+      }
     } else {
       state.expandedParents.add(parentId);
     }
@@ -1701,7 +1815,8 @@
         .toLowerCase();
       if (tokens.every((t) => hay.includes(t))) {
         let score = 0;
-        if (p.name.toLowerCase().startsWith(q)) score += 3;
+        if (p.name.toLowerCase().startsWith(q)) score += 4;
+        else if (p.name.toLowerCase().includes(q)) score += 2;
         if (p.nickname && p.nickname.toLowerCase().includes(q)) score += 2;
         if (p.hasPhoto) score += 1;
         matches.push({ p, score });
